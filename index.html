@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B111E">
+<title>📞 전화 영어 레벨 테스트 (민지 매니저)</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{
+    --bg:#0B111E; --card:#131C31; --card2:#18233C; --line:#24304A; --line2:#2E3C5C;
+    --text:#E6EDF7; --muted:#93A1B8; --dim:#6B7A93;
+    --indigo:#6366F1; --indigo2:#818CF8; --sky:#38BDF8; --emerald:#34D399; --amber:#FBBF24; --rose:#FB7185;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 560px at 8% -12%, rgba(99,102,241,.20), transparent 60%),
+      radial-gradient(900px 480px at 100% 0%, rgba(56,189,248,.10), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Segoe UI',Roboto,'Noto Sans KR',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    word-break:keep-all;
+  }
+  button{font-family:inherit}
+  .hidden{display:none !important}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+
+  /* ===== Header ===== */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(11,17,30,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  .brand{min-width:0}
+  .back-link{display:inline-flex;align-items:center;gap:4px;color:#A5B4FC;text-decoration:none;font-size:12px;font-weight:700}
+  .back-link:hover{color:#fff;text-decoration:underline}
+  .title{margin:4px 0 0;font-size:22px;font-weight:900;letter-spacing:-.01em;line-height:1.25}
+  .subtitle{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+  .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .lang-switch{display:inline-flex;background:#0E1628;border:1px solid var(--line2);border-radius:12px;padding:3px;gap:2px}
+  .lang-btn{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:7px 12px;border-radius:9px;cursor:pointer;letter-spacing:.04em}
+  .lang-btn:hover{color:#fff}
+  .lang-btn.active{background:var(--indigo);color:#fff;box-shadow:0 4px 14px -4px rgba(99,102,241,.75)}
+  .btn{border:0;cursor:pointer;font-weight:800;font-size:13px;border-radius:12px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease, background .15s ease, border-color .15s ease, color .15s ease;white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:linear-gradient(135deg,#6366F1,#4F46E5);color:#fff;box-shadow:0 8px 20px -8px rgba(99,102,241,.85)}
+  .btn-primary:hover{background:linear-gradient(135deg,#818CF8,#6366F1)}
+  .btn-ghost{background:rgba(19,28,49,.9);color:var(--text);border:1px solid var(--line2)}
+  .btn-ghost:hover{border-color:#4B5B80;background:#18233C}
+  .btn-danger{background:rgba(251,113,133,.14);color:#FDA4AF;border:1px solid rgba(251,113,133,.4)}
+  .btn-danger:hover{background:rgba(251,113,133,.25)}
+  @media (max-width:700px){
+    .title{font-size:18px}
+    .actions{width:100%}
+    .actions .btn{flex:1 1 auto}
+    .lang-switch{flex:0 0 auto}
+  }
+
+  /* ===== Main ===== */
+  .main{padding-top:20px;padding-bottom:56px;display:flex;flex-direction:column;gap:16px}
+
+  /* ===== Stats ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .stat{background:linear-gradient(180deg,#151F36,#121A2D);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden;min-width:0}
+  .stat::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent,#6366F1),transparent)}
+  .stat-label{font-size:12px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .stat-value{margin-top:10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-weight:800;font-size:13px;color:#CBD5E1}
+  .stat-num{font-size:30px;font-weight:900;letter-spacing:-.02em;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+  .stat-unit{font-size:13px;font-weight:800;color:var(--muted)}
+  .stat-sep{color:var(--dim);margin:0 2px;font-weight:800}
+  .stat-sub{margin-top:8px;font-size:11.5px;color:var(--dim);font-weight:600;line-height:1.45}
+  .split-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:#0E1628;margin-top:10px;gap:2px}
+  .seg{height:100%;border-radius:999px;min-width:0}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:9px;font-size:12px;font-weight:800;color:#CBD5E1}
+  .legend .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+  @media (max-width:860px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat{padding:14px}
+    .stat-num{font-size:25px}
+  }
+
+  /* ===== Playbook ===== */
+  .playbook{background:linear-gradient(180deg,rgba(24,35,60,.92),rgba(19,28,49,.92));border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .playbook-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;cursor:pointer;width:100%;background:transparent;border:0;color:inherit;text-align:left}
+  .playbook-head:focus-visible{outline:2px solid var(--indigo2);outline-offset:-2px}
+  .playbook-title{font-size:14px;font-weight:900}
+  .playbook-hint{font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:600}
+  .playbook-toggle{font-size:12px;font-weight:800;color:#A5B4FC;white-space:nowrap;border:1px solid var(--line2);border-radius:999px;padding:5px 11px}
+  .playbook-body{padding:0 16px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .playbook.collapsed .playbook-body{display:none}
+  .rule{background:#0F1729;border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+  .rule-t{font-size:13px;font-weight:900;color:#F1F5F9}
+  .rule-d{font-size:12.5px;color:#B6C2D6;margin-top:4px;line-height:1.6}
+  .rule-wide{grid-column:1 / -1}
+  .playbook-note{grid-column:1 / -1;font-size:11.5px;color:var(--dim);font-weight:600;line-height:1.55;padding:0 2px}
+  @media (max-width:720px){ .playbook-body{grid-template-columns:1fr} }
+
+  /* ===== Toolbar ===== */
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px 12px;flex-wrap:wrap}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line2);background:rgba(19,28,49,.8);color:var(--muted);font-weight:800;font-size:12.5px;border-radius:999px;padding:8px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .tab:hover{color:#fff;border-color:#4B5B80}
+  .tab .cnt{font-size:11px;background:#0E1628;border-radius:999px;padding:1px 7px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tab.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+  .tab.active .cnt{background:rgba(255,255,255,.22);color:#fff}
+  .search-wrap{position:relative;flex:1 1 240px;max-width:340px;min-width:0}
+  .search-wrap::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.75;pointer-events:none}
+  #searchInput{width:100%;background:#0F1729;border:1px solid var(--line2);border-radius:12px;padding:10px 12px 10px 34px;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;outline:none}
+  #searchInput:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+  #searchInput::placeholder{color:var(--dim);font-weight:500}
+  @media (max-width:640px){ .search-wrap{max-width:none;flex-basis:100%} }
+
+  .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px;margin-top:-2px}
+  .list-title{margin:0;font-size:15px;font-weight:900}
+  .list-count{font-size:12px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
+
+  /* ===== Cards ===== */
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:860px){ .cards{grid-template-columns:1fr} }
+  .card{background:linear-gradient(180deg,#151F36,#11192C);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;outline:none;min-width:0}
+  .card:hover{border-color:#3B4B72;transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.85)}
+  .card:focus-visible{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.35)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+  .card-name{margin:0;font-size:18px;font-weight:900;letter-spacing:-.01em;color:#fff}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap;line-height:1.35}
+  .badge-age.student{background:rgba(56,189,248,.12);color:#7DD3FC;border-color:rgba(56,189,248,.3)}
+  .badge-age.adult{background:rgba(244,114,182,.12);color:#F9A8D4;border-color:rgba(244,114,182,.3)}
+  .badge-level.low{background:rgba(52,211,153,.12);color:#6EE7B7;border-color:rgba(52,211,153,.3)}
+  .badge-level.mid{background:rgba(129,140,248,.14);color:#A5B4FC;border-color:rgba(129,140,248,.32)}
+  .badge-level.high{background:rgba(251,191,36,.12);color:#FCD34D;border-color:rgba(251,191,36,.3)}
+  .badge-score{background:rgba(99,102,241,.22);color:#C7D2FE;border-color:rgba(129,140,248,.42);font-size:12px;font-variant-numeric:tabular-nums;flex-shrink:0}
+  .badge-score.incomplete{background:rgba(148,163,184,.12);color:#94A3B8;border-color:rgba(148,163,184,.3)}
+  .badge-status.up{background:rgba(251,191,36,.12);color:#FCD34D;border-color:rgba(251,191,36,.32)}
+  .badge-status.down{background:rgba(167,139,250,.12);color:#C4B5FD;border-color:rgba(167,139,250,.32)}
+  .badge-status.retest{background:rgba(251,113,133,.14);color:#FDA4AF;border-color:rgba(251,113,133,.35)}
+  .badge-status.border{background:rgba(251,191,36,.12);color:#FCD34D;border-color:rgba(251,191,36,.32)}
+  .card-rec{margin:0;font-size:13px;font-weight:700;color:#C8D3E5;background:#0F1729;border:1px solid var(--line);border-radius:12px;padding:9px 11px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .card-rec .rec-label{font-size:10.5px;font-weight:800;color:#818CF8;margin-right:6px;letter-spacing:.02em;text-transform:uppercase}
+  .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .card-meta{font-size:11px;color:var(--dim);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .card-actions{display:flex;gap:6px;flex-shrink:0}
+  .icon-btn{border:1px solid var(--line2);background:#0F1729;color:var(--muted);border-radius:9px;padding:5px 8px;font-size:12px;cursor:pointer;font-weight:700;line-height:1.2}
+  .icon-btn:hover{color:#fff;border-color:#4B5B80}
+  .icon-btn.del:hover{color:#FDA4AF;border-color:rgba(251,113,133,.5)}
+  .empty{grid-column:1 / -1;text-align:center;padding:34px 16px;border:1px dashed var(--line2);border-radius:18px;color:var(--dim);font-size:13px;font-weight:700}
+
+  .footer-note{margin:4px 2px 0;font-size:11px;color:var(--dim);font-weight:600;line-height:1.6}
+
+  /* ===== Modal ===== */
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(2,6,18,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal-panel{width:100%;max-width:660px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#16213A,#101829);border:1px solid var(--line2);border-radius:22px;padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
+  .modal-panel.wide{max-width:720px}
+  .modal-panel.narrow{max-width:430px}
+  @media (max-width:640px){
+    .modal{padding:8px;align-items:flex-end}
+    .modal-panel{border-radius:20px 20px 14px 14px;max-height:92vh;padding:16px}
+  }
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .modal-title{margin:0;font-size:18px;font-weight:900;color:#fff}
+  .modal-sub{margin:4px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+  .x-btn{border:1px solid var(--line2);background:#0F1729;color:var(--muted);width:34px;height:34px;border-radius:10px;font-size:18px;cursor:pointer;line-height:1;flex-shrink:0}
+  .x-btn:hover{color:#fff}
+
+  .detail-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .score-box{background:#0F1729;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .score-box-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .score-box-head strong{font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+  .score-row{display:grid;grid-template-columns:112px 1fr 44px;align-items:center;gap:10px;padding:5px 0}
+  @media (max-width:520px){ .score-row{grid-template-columns:82px 1fr 40px;gap:8px} }
+  .score-label{font-size:12px;font-weight:800;color:#CBD5E1}
+  .score-track{height:9px;border-radius:999px;background:#1B2740;overflow:hidden}
+  .score-fill{height:100%;border-radius:999px}
+  .score-val{font-size:12px;font-weight:800;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .detail-incomplete{margin-top:12px;font-size:12px;font-weight:700;color:#FDA4AF;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.3);border-radius:12px;padding:10px 12px}
+  .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  @media (max-width:520px){ .detail-grid{grid-template-columns:1fr} }
+  .info{background:#0F1729;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+  .info-label{font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.02em}
+  .info-val{font-size:13px;font-weight:700;margin-top:3px;color:#E2E8F0;line-height:1.55}
+  .info.full{grid-column:1 / -1}
+  .info.worked{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.07)}
+  .info.worked .info-label{color:#6EE7B7}
+  .info.failed{border-color:rgba(251,191,36,.32);background:rgba(251,191,36,.06)}
+  .info.failed .info-label{color:#FCD34D}
+  .info.cand{border-color:rgba(167,139,250,.35);background:rgba(167,139,250,.08)}
+  .info.cand .info-label{color:#C4B5FD}
+  .info.placement{border-color:rgba(99,102,241,.42);background:rgba(99,102,241,.1)}
+  .info.placement .info-label{color:#A5B4FC}
+  .detail-meta{margin-top:12px;font-size:11px;color:var(--dim);font-weight:600;line-height:1.6}
+  .modal-actions{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .modal-actions .right{display:flex;gap:8px;margin-left:auto}
+
+  /* ===== Form ===== */
+  .form-tabs{display:flex;gap:6px;background:#0F1729;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+  .form-tab{flex:1;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12.5px;padding:9px 8px;border-radius:9px;cursor:pointer}
+  .form-tab:hover{color:#fff}
+  .form-tab.active{background:var(--indigo);color:#fff}
+  .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:560px){ .form-grid{grid-template-columns:1fr} }
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field.full{grid-column:1 / -1}
+  .field > label{font-size:11.5px;font-weight:800;color:var(--muted)}
+  .field input,.field select,.field textarea{width:100%;background:#0F1729;border:1px solid var(--line2);border-radius:11px;padding:10px 11px;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;outline:none}
+  .field textarea{min-height:62px;resize:vertical;line-height:1.5}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.22)}
+  .field input::placeholder,.field textarea::placeholder{color:var(--dim);font-weight:500}
+  .field select{appearance:auto}
+  .score-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  @media (max-width:560px){ .score-inputs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .score-input > label{font-size:11px}
+  .score-input input{text-align:center;font-weight:900;font-size:16px;padding:9px 6px}
+  .score-total{margin-top:8px;font-size:12px;font-weight:800;color:#A5B4FC}
+  .score-total b{color:#fff;font-size:14px;font-variant-numeric:tabular-nums}
+  .json-help{margin:8px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.55}
+  .json-area{width:100%;min-height:220px;background:#0F1729;border:1px solid var(--line2);border-radius:14px;padding:12px;color:#DDE6F5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;outline:none;resize:vertical;white-space:pre;overflow:auto}
+  .json-area:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.22)}
+  .json-area::placeholder{color:var(--dim)}
+  @media (max-width:560px){ .json-area{min-height:180px;font-size:11px} }
+  .form-msg{margin-top:10px;font-size:12.5px;font-weight:700;border-radius:11px;padding:9px 12px;display:none}
+  .form-msg.err{display:block;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);color:#FDA4AF}
+  .form-msg.ok{display:block;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#6EE7B7}
+  .confirm-msg{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#CBD5E1;line-height:1.6}
+
+  /* ===== Toast ===== */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1B2740;border:1px solid #3B4B72;color:#fff;font-size:13px;font-weight:800;padding:11px 18px;border-radius:999px;box-shadow:0 16px 40px -12px rgba(0,0,0,.85);z-index:90;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <a class="back-link" href="https://realtorgi.github.io/SEA/" data-i18n="back">← 통합 관리 포털</a>
+      <h1 class="title" data-i18n="title">📞 전화 영어 레벨 테스트 (민지 매니저)</h1>
+      <p class="subtitle" data-i18n="subtitle">SEA 글로벌버디팀 · 민지 매니저 전용 대시보드</p>
+    </div>
+    <div class="actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="langKo" data-lang="ko">KOR</button>
+        <button type="button" class="lang-btn" id="langEn" data-lang="en">ENG</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="addBtn" data-i18n="btn.add">+ 새 기록 추가</button>
+      <button type="button" class="btn btn-ghost" id="csvBtn" data-i18n="btn.csv">CSV 내보내기</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap main">
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <section class="playbook" id="playbook">
+    <button type="button" class="playbook-head" id="playbookToggle" aria-expanded="true" aria-controls="playbookBody">
+      <span>
+        <span class="playbook-title" data-i18n="playbook.title" style="display:block">📘 플레이북 핵심 운영 규칙</span>
+        <span class="playbook-hint" data-i18n="playbook.hint" style="display:block">전화 영어 레벨 테스트 v2 · 적응형 탐침 프로토콜 핵심 요약</span>
+      </span>
+      <span class="playbook-toggle" id="playbookToggleLabel" data-i18n="playbook.collapse">접기 ▲</span>
+    </button>
+    <div class="playbook-body" id="playbookBody">
+      <div class="rule">
+        <div class="rule-t" data-i18n="playbook.r1t">⏱️ 초급은 4~5분 안에 마무리</div>
+        <div class="rule-d" data-i18n="playbook.r1d">초급 학생은 4~5분 안에 상한선만 확인하고 기분 좋게 끝냅니다. (중급 5~6분 · 상급 7~8분)</div>
+      </div>
+      <div class="rule">
+        <div class="rule-t" data-i18n="playbook.r2t">🤫 7초 침묵 → 즉시 선제 확인</div>
+        <div class="rule-d" data-i18n="playbook.r2d">7초 이상 침묵이나 "음…"이 이어지면 기다리지 말고 "혹시 잘 안 들리셨나요? 천천히 생각하셔도 되고 쉬운 말로 답하셔도 괜찮아요!"라고 바로 확인합니다.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-t" data-i18n="playbook.r3t">1️⃣ 첫 질문은 1개만 짧게</div>
+        <div class="rule-d" data-i18n="playbook.r3d">첫 질문은 무조건 1개. 한 턴에 질문은 원칙 1개(최대 2개), 상대 발화 비율 60% 이상을 유도합니다.</div>
+      </div>
+      <div class="rule">
+        <div class="rule-t" data-i18n="playbook.r4t">🅰️🅱️ A vs B 보기 먼저 제시</div>
+        <div class="rule-d" data-i18n="playbook.r4d">초급은 선택지(pizza or chicken)를 먼저 제시하고 핵심 키워드 1~2개를 힌트로 줍니다. 1문장은 8~12단어 이내.</div>
+      </div>
+      <div class="rule rule-wide">
+        <div class="rule-t" data-i18n="playbook.r5t">🔁 난이도 전환 기준</div>
+        <div class="rule-d" data-i18n="playbook.r5d">같은 난이도에서 3턴 연속 실패·지연 → 즉시 한 단계 하향 / 2턴 연속 여유 있게 돌파 → 즉시 한 단계 상향. 오류 교정은 재진술(recast)로만 부드럽게.</div>
+      </div>
+      <div class="playbook-note" data-i18n="playbook.note">매 발화 직전 내부 판정(Phase 1): 이해 신호 · 정서·속도 · 언어 자원 · 대상군 맥락 — 대상: 학생(초·중·고) 및 성인, 목적별(내신·일반회화·비즈니스·면접).</div>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="search-wrap">
+      <input type="search" id="searchInput" autocomplete="off" placeholder="이름 · 추천 반 검색" data-i18n-ph="search.placeholder" aria-label="Search">
+    </div>
+  </section>
+
+  <div class="list-head">
+    <h2 class="list-title" data-i18n="list.title">테스트 기록</h2>
+    <span class="list-count" id="listCount"></span>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <p class="footer-note" data-i18n="footer.note">기록은 이 브라우저(localStorage)에만 저장됩니다 · CSV는 UTF-8 BOM으로 내보내 엑셀·구글 시트에서 한글이 깨지지 않습니다.</p>
+</main>
+
+<!-- ===== Detail Modal ===== -->
+<div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <div class="modal-panel wide" id="detailPanel">
+    <div class="modal-head">
+      <div style="min-width:0">
+        <h2 class="modal-title" id="detailName"></h2>
+        <div class="detail-badges" id="detailBadges"></div>
+      </div>
+      <button type="button" class="x-btn" id="detailCloseX" aria-label="Close" data-i18n-aria="btn.close">×</button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-danger" id="detailDelete" data-i18n="btn.delete">🗑 삭제</button>
+      <div class="right">
+        <button type="button" class="btn btn-ghost" id="detailEdit" data-i18n="btn.edit">✏️ 수정</button>
+        <button type="button" class="btn btn-primary" id="detailClose" data-i18n="btn.close">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Add / Edit Modal ===== -->
+<div class="modal hidden" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="modal-panel wide" id="formPanel">
+    <div class="modal-head">
+      <h2 class="modal-title" id="formTitle">+ 새 기록 추가</h2>
+      <button type="button" class="x-btn" id="formCloseX" aria-label="Close" data-i18n-aria="btn.close">×</button>
+    </div>
+
+    <div class="form-tabs" id="formTabs" role="tablist">
+      <button type="button" class="form-tab active" id="tabManual" role="tab" aria-selected="true" data-i18n="form.tabManual">① 직접 입력</button>
+      <button type="button" class="form-tab" id="tabJson" role="tab" aria-selected="false" data-i18n="form.tabJson">② JSON 붙여넣기</button>
+    </div>
+
+    <div id="manualPane">
+      <form id="recordForm" novalidate autocomplete="off">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName" data-i18n="form.name">이름</label>
+            <input id="fName" type="text" placeholder="예: 유진" data-i18n-ph="form.namePh">
+          </div>
+          <div class="field">
+            <label for="fDate" data-i18n="form.date">테스트 날짜</label>
+            <input id="fDate" type="date">
+          </div>
+          <div class="field">
+            <label for="fAge" data-i18n="form.age">연령군</label>
+            <select id="fAge">
+              <option value="학생(초/중/고)" data-i18n="opt.age.studentAll">학생(초/중/고)</option>
+              <option value="학생(초)" data-i18n="opt.age.studentElem">학생(초)</option>
+              <option value="학생(중)" data-i18n="opt.age.studentMid">학생(중)</option>
+              <option value="학생(고)" data-i18n="opt.age.studentHigh">학생(고)</option>
+              <option value="성인" data-i18n="opt.age.adult">성인</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fPurpose" data-i18n="form.purpose">목적</label>
+            <select id="fPurpose">
+              <option value="일반회화" data-i18n="opt.purpose.conv">일반회화</option>
+              <option value="내신" data-i18n="opt.purpose.school">내신</option>
+              <option value="비즈니스" data-i18n="opt.purpose.biz">비즈니스</option>
+              <option value="면접" data-i18n="opt.purpose.interview">면접</option>
+              <option value="기타" data-i18n="opt.purpose.etc">기타</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label data-i18n="form.scores">점수 4종 (각 0~5점 · 합계 20점)</label>
+            <div class="score-inputs">
+              <div class="field score-input">
+                <label for="fComp" data-i18n="score.comprehension">이해</label>
+                <input id="fComp" type="number" min="0" max="5" step="1" inputmode="numeric" value="0">
+              </div>
+              <div class="field score-input">
+                <label for="fFlu" data-i18n="score.fluency">유창성</label>
+                <input id="fFlu" type="number" min="0" max="5" step="1" inputmode="numeric" value="0">
+              </div>
+              <div class="field score-input">
+                <label for="fGram" data-i18n="score.grammar_vocab">문법·어휘</label>
+                <input id="fGram" type="number" min="0" max="5" step="1" inputmode="numeric" value="0">
+              </div>
+              <div class="field score-input">
+                <label for="fInter" data-i18n="score.interaction">상호작용</label>
+                <input id="fInter" type="number" min="0" max="5" step="1" inputmode="numeric" value="0">
+              </div>
+            </div>
+            <div class="score-total"><span data-i18n="form.totalAuto">합계</span>: <b id="fTotal">0</b> / 20</div>
+          </div>
+          <div class="field">
+            <label for="fLevel" data-i18n="form.level">레벨</label>
+            <select id="fLevel">
+              <option value="초급" data-i18n="opt.level.low">초급</option>
+              <option value="중급" data-i18n="opt.level.mid">중급</option>
+              <option value="상급" data-i18n="opt.level.high">상급</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fBorder" data-i18n="form.borderline">경계 여부</label>
+            <select id="fBorder">
+              <option value="아니오" data-i18n="opt.border.no">아니오</option>
+              <option value="예(상향 경계)" data-i18n="opt.border.up">예(상향 경계)</option>
+              <option value="예(하향 경계)" data-i18n="opt.border.down">예(하향 경계)</option>
+              <option value="예(미완료·재대기)" data-i18n="opt.border.retest">예(미완료·재대기)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="fSignal" data-i18n="form.signal">상태 신호</label>
+            <input id="fSignal" type="text" placeholder="예: 단답 / 지연 / 긴장" data-i18n-ph="form.signalPh">
+          </div>
+          <div class="field full">
+            <label for="fShift" data-i18n="form.shift">난이도 전환</label>
+            <textarea id="fShift" placeholder="전환 횟수 및 계기" data-i18n-ph="form.shiftPh"></textarea>
+          </div>
+          <div class="field full">
+            <label for="fWorked" data-i18n="form.worked">효과적 전략</label>
+            <textarea id="fWorked"></textarea>
+          </div>
+          <div class="field full">
+            <label for="fFailed" data-i18n="form.failed">실패 전략</label>
+            <textarea id="fFailed"></textarea>
+          </div>
+          <div class="field full">
+            <label for="fCand" data-i18n="form.candidate">플레이북 후보</label>
+            <textarea id="fCand"></textarea>
+          </div>
+          <div class="field full">
+            <label for="fPlacement" data-i18n="form.placement">추천 반</label>
+            <textarea id="fPlacement" placeholder="예: 유진 — 초급반(기초 다지기) 추천. 끝까지 밝게 응대." data-i18n-ph="form.placementPh"></textarea>
+          </div>
+        </div>
+        <div class="form-msg" id="formMsg"></div>
+        <div class="modal-actions">
+          <div class="right">
+            <button type="button" class="btn btn-ghost" id="formCancel" data-i18n="btn.cancel">취소</button>
+            <button type="submit" class="btn btn-primary" id="formSubmit" data-i18n="btn.save">등록 저장</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div id="jsonPane" class="hidden">
+      <div class="field">
+        <label for="jsonInput" data-i18n="form.jsonLabel">v2 프로토콜 고정 JSON 1건을 그대로 붙여넣으면 자동 파싱해 등록합니다.</label>
+        <textarea id="jsonInput" class="json-area" spellcheck="false" placeholder='{"interview_id":"20261227_005", ...}' data-i18n-ph="form.jsonPh"></textarea>
+      </div>
+      <p class="json-help" data-i18n="form.jsonHelp">[ ... ] 배열로 여러 건을 한 번에 붙여넣어도 모두 등록됩니다.</p>
+      <div class="form-msg" id="jsonMsg"></div>
+      <div class="modal-actions">
+        <div class="right">
+          <button type="button" class="btn btn-ghost" id="jsonCancel" data-i18n="btn.cancel">취소</button>
+          <button type="button" class="btn btn-primary" id="jsonSubmit" data-i18n="form.jsonBtn">JSON 불러오기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Confirm Modal ===== -->
+<div class="modal hidden" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-panel narrow">
+    <h2 class="modal-title" id="confirmTitle" data-i18n="confirm.title">기록 삭제</h2>
+    <p class="confirm-msg" id="confirmMsg"></p>
+    <div class="modal-actions">
+      <div class="right">
+        <button type="button" class="btn btn-ghost" id="confirmCancel" data-i18n="btn.cancel">취소</button>
+        <button type="button" class="btn btn-danger" id="confirmOk" data-i18n="confirm.ok">삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'sea_phone_english_records_v1';
+  var LANG_KEY = 'sea_phone_english_lang_v1';
+  var CSV_HEADERS = ['interview_id', 'date', 'age_group', 'purpose', 'estimated_level', 'borderline_flag', 'total_score', 'state_signal', 'difficulty_shift', 'worked_strategy', 'failed_strategy', 'playbook_candidate', 'recommended_placement'];
+
+  /* ===== Initial data: today's real records from sea-work/interviews-log.json (student name · scores · level · strategy summary only) ===== */
+  var SEED_RECORDS = [
+    {
+      uid: 'seed_20261227_001',
+      interview_id: '20261227_001',
+      date: '2026-12-27',
+      name: '유진',
+      age_group: '학생(초/중/고)',
+      purpose: '일반회화',
+      estimated_level: '초급',
+      borderline_flag: '아니오',
+      scores_20pt: { comprehension: 2, fluency: 3, grammar_vocab: 2, interaction: 1, total: 8 },
+      state_signal: '단답',
+      difficulty_shift: '초급 열린 질문→선택형/Yes-No 1회(자기소개·주말 활동에서 단답 반복)',
+      worked_strategy: '양자택일 보기 제시(pizza or chicken, play games or talk) 및 관심사(Roblox) 연결',
+      failed_strategy: '초반 2요소 열린 질문(name and what you do)으로 부담 가중',
+      playbook_candidate: '초급 학생의 첫 질문은 단일 A vs B 선택형으로 시작한다.',
+      recommended_placement: '유진 — 초급반(기초 다지기) 추천. 끝까지 밝게 응대, I like ~ 한 문장 확장 필요.',
+      en: {
+        name: 'Yujin',
+        state_signal: 'Short answers',
+        difficulty_shift: 'Beginner open question → choice / Yes-No once (short answers repeated on self-introduction and weekend activities)',
+        worked_strategy: 'Offered either-or choices (pizza or chicken, play games or talk) and connected them to an interest (Roblox)',
+        failed_strategy: 'Opened with a two-part open question (name and what you do), which added pressure',
+        playbook_candidate: 'Start the first question for a beginner student with a single A vs B choice.',
+        recommended_placement: 'Yujin — Recommended for Beginner class (building basics). Stayed bright to the very end; needs to extend into one full "I like ~" sentence.',
+        placement_short: 'Beginner class (building basics) recommended'
+      }
+    },
+    {
+      uid: 'seed_20261227_002',
+      interview_id: '20261227_002',
+      date: '2026-12-27',
+      name: '주원',
+      age_group: '학생(중)',
+      purpose: '일반회화',
+      estimated_level: '초급',
+      borderline_flag: '예(상향 경계)',
+      scores_20pt: { comprehension: 2, fluency: 3, grammar_vocab: 2, interaction: 2, total: 9 },
+      state_signal: '지연',
+      difficulty_shift: '열린 질문→선택형/한국어 힌트 2회(방과 후·학년 질문에서 지연)',
+      worked_strategy: '관심사(FIFA Online, P.E., Soccer) 포착 후 짧은 꼬리질문으로 I like ~ 발화 유도',
+      failed_strategy: '초반 영어 지문 길이 과다로 첫 응답 "네." 유도',
+      playbook_candidate: '초급 상위 학생은 관심사 키워드를 잡으면 자발적 패턴 발화가 살아난다.',
+      recommended_placement: '주원 — 초급반 상위(기초~문장확장) 추천. 2분 54초 완료, I like playing ~ 확장 필요.',
+      en: {
+        name: 'Juwon',
+        state_signal: 'Hesitation',
+        difficulty_shift: 'Open question → choice / Korean hint twice (hesitated on after-school and grade questions)',
+        worked_strategy: 'Spotted interests (FIFA Online, P.E., soccer) and drew out "I like ~" with short follow-up questions',
+        failed_strategy: 'The English prompt was too long at the start, so the first reply came out as a single word',
+        playbook_candidate: 'For upper-beginner students, catching an interest keyword brings spontaneous pattern speech back to life.',
+        recommended_placement: 'Juwon — Recommended for upper Beginner (basics → sentence building). Completed in 2 min 54 sec; needs to extend to "I like playing ~".',
+        placement_short: 'Upper Beginner class (basics → sentence building) recommended'
+      }
+    },
+    {
+      uid: 'seed_20261227_003',
+      interview_id: '20261227_003',
+      date: '2026-12-27',
+      name: '유민',
+      age_group: '학생(초/중/고)',
+      purpose: '일반회화',
+      estimated_level: '초급',
+      borderline_flag: '예(상향 경계)',
+      scores_20pt: { comprehension: 2, fluency: 3, grammar_vocab: 2, interaction: 2, total: 9 },
+      state_signal: '지연',
+      difficulty_shift: '초급 개방형↔선택형 왕복(총 8분 59초)',
+      worked_strategy: '되묻기(Sorry, say that again?) 허용 및 쉬운 보기 제시로 끝까지 영어 발화 유지',
+      failed_strategy: '초급 수준에서 9분 가까이 진행해 후반 피로도·지연 증가',
+      playbook_candidate: '초급 학생은 4~5분 안에 상한선 확인 후 기분 좋게 마무리한다.',
+      recommended_placement: '유민(고유민) — 초급반 상위(기초~문장확장) 추천. 재질문 표현과 끝까지 참여한 태도 우수.',
+      en: {
+        name: 'Yumin (Go Yumin)',
+        state_signal: 'Hesitation',
+        difficulty_shift: 'Beginner open ↔ choice back and forth (8 min 59 sec total)',
+        worked_strategy: 'Allowed asking back ("Sorry, say that again?") and offered easy choices to keep English going to the end',
+        failed_strategy: 'Ran nearly 9 minutes at beginner level, raising fatigue and hesitation in the second half',
+        playbook_candidate: 'For beginner students, confirm the ceiling within 4–5 minutes and finish on a positive note.',
+        recommended_placement: 'Yumin (Go Yumin) — Recommended for upper Beginner (basics → sentence building). Strong at asking back to clarify and stayed engaged to the end.',
+        placement_short: 'Upper Beginner class (basics → sentence building) recommended'
+      }
+    },
+    {
+      uid: 'seed_20261227_004',
+      interview_id: '20261227_004',
+      date: '2026-12-27',
+      name: '친구이나정',
+      age_group: '성인',
+      purpose: '일반회화',
+      estimated_level: '초급',
+      borderline_flag: '예(미완료·1분20초 중단)',
+      scores_20pt: { comprehension: 0, fluency: 0, grammar_vocab: 0, interaction: 0, total: 0 },
+      state_signal: '지연',
+      difficulty_shift: '미전환(첫 질문 후 침묵→1분20초 종료, 이후 예약 손님 도착 확인)',
+      worked_strategy: '사전 02-6949 안내 SMS로 1차 수신 성공',
+      failed_strategy: '첫 턴에 2요소 영어 질문(name + normal day)을 던지고 긴 침묵을 방치',
+      playbook_candidate: '7초 이상 침묵·"음" 지속 시 즉시 선제 확인하고, 첫 질문은 무조건 1개만 짧게 묻는다.',
+      recommended_placement: '친구이나정 — 예약 손님 이슈로 재테스트 대기(편한 시간 회신 요청 완료).',
+      en: {
+        name: 'Injeong (friend)',
+        state_signal: 'Hesitation',
+        difficulty_shift: 'No switch (silence after the first question → ended at 1 min 20 sec; a booking guest then arrived)',
+        worked_strategy: 'First contact reached them through the advance SMS from 02-6949',
+        failed_strategy: 'Asked a two-part English question (name + a normal day) on the first turn and left a long silence unchecked',
+        playbook_candidate: 'After 7+ seconds of silence or continued hesitation, check in right away; the first question is always one short question.',
+        recommended_placement: 'Injeong (friend) — Retest pending due to a booking guest issue (asked to reply with a convenient time).',
+        placement_short: 'Retest pending — booking guest issue (time reply requested)'
+      }
+    }
+  ];
+
+  /* ===== i18n dictionary ===== */
+  var I18N = {
+    ko: {
+      docTitle: '📞 전화 영어 레벨 테스트 (민지 매니저)',
+      back: '← 통합 관리 포털',
+      title: '📞 전화 영어 레벨 테스트 (민지 매니저)',
+      subtitle: 'SEA 글로벌버디팀 · 민지 매니저 전용 대시보드',
+      'btn.add': '+ 새 기록 추가',
+      'btn.csv': 'CSV 내보내기',
+      'stat.total': '📋 총 테스트 건수',
+      'stat.totalUnit': '건',
+      'stat.totalSub': '완료 {done}건 · 미완료 {inc}건',
+      'stat.mix': '🧑‍🎓 학생 / 성인 분포',
+      'stat.mixStudentWord': '학생',
+      'stat.mixAdultWord': '성인',
+      'stat.avg': '⭐ 완료 평균 점수',
+      'stat.avgUnit': '점 / 20',
+      'stat.avgSub': '완료 {n}건 기준 (미완료 0점 제외)',
+      'stat.level': '📊 초급/중급/상급 분포',
+      'playbook.title': '📘 플레이북 핵심 운영 규칙',
+      'playbook.hint': '전화 영어 레벨 테스트 v2 · 적응형 탐침 프로토콜 핵심 요약',
+      'playbook.collapse': '접기 ▲',
+      'playbook.expand': '펼치기 ▼',
+      'playbook.r1t': '⏱️ 초급은 4~5분 안에 마무리',
+      'playbook.r1d': '초급 학생은 4~5분 안에 상한선만 확인하고 기분 좋게 끝냅니다. (중급 5~6분 · 상급 7~8분)',
+      'playbook.r2t': '🤫 7초 침묵 → 즉시 선제 확인',
+      'playbook.r2d': '7초 이상 침묵이나 "음…"이 이어지면 기다리지 말고 "혹시 잘 안 들리셨나요? 천천히 생각하셔도 되고 쉬운 말로 답하셔도 괜찮아요!"라고 바로 확인합니다.',
+      'playbook.r3t': '1️⃣ 첫 질문은 1개만 짧게',
+      'playbook.r3d': '첫 질문은 무조건 1개. 한 턴에 질문은 원칙 1개(최대 2개), 상대 발화 비율 60% 이상을 유도합니다.',
+      'playbook.r4t': '🅰️🅱️ A vs B 보기 먼저 제시',
+      'playbook.r4d': '초급은 선택지(pizza or chicken)를 먼저 제시하고 핵심 키워드 1~2개를 힌트로 줍니다. 1문장은 8~12단어 이내.',
+      'playbook.r5t': '🔁 난이도 전환 기준',
+      'playbook.r5d': '같은 난이도에서 3턴 연속 실패·지연 → 즉시 한 단계 하향 / 2턴 연속 여유 있게 돌파 → 즉시 한 단계 상향. 오류 교정은 재진술(recast)로만 부드럽게.',
+      'playbook.note': '매 발화 직전 내부 판정(Phase 1): 이해 신호 · 정서·속도 · 언어 자원 · 대상군 맥락 — 대상: 학생(초·중·고) 및 성인, 목적별(내신·일반회화·비즈니스·면접).',
+      'tabs.all': '전체',
+      'tabs.student': '학생',
+      'tabs.adult': '성인',
+      'tabs.border': '경계·재대기',
+      'search.placeholder': '이름 · 추천 반 검색',
+      'list.title': '테스트 기록',
+      'list.count': '{shown} / {total}건',
+      'list.empty': '조건에 맞는 기록이 없습니다.',
+      'badge.student': '학생',
+      'badge.adult': '성인',
+      'badge.incomplete': '미완료',
+      'status.up': '상향 경계',
+      'status.down': '하향 경계',
+      'status.retest': '재대기 · 미완료',
+      'status.border': '경계',
+      'card.rec': '추천 반',
+      'detail.scores': '영역별 점수',
+      'detail.incompleteNote': '미완료 테스트입니다 — 점수는 채점되지 않았습니다.',
+      'score.comprehension': '이해',
+      'score.fluency': '유창성',
+      'score.grammar_vocab': '문법·어휘',
+      'score.interaction': '상호작용',
+      'detail.state': '상태 신호',
+      'detail.borderline': '경계 여부',
+      'detail.purpose': '목적',
+      'detail.date': '테스트 날짜',
+      'detail.shift': '난이도 전환',
+      'detail.worked': '✅ 효과적 전략',
+      'detail.failed': '⚠️ 피할 전략',
+      'detail.candidate': '💡 플레이북 후보',
+      'detail.placement': '추천 반',
+      'detail.id': '기록 ID',
+      'btn.close': '닫기',
+      'btn.edit': '✏️ 수정',
+      'btn.delete': '🗑 삭제',
+      'btn.save': '등록 저장',
+      'btn.saveEdit': '변경 저장',
+      'btn.cancel': '취소',
+      'form.titleAdd': '+ 새 기록 추가',
+      'form.titleEdit': '기록 수정',
+      'form.tabManual': '① 직접 입력',
+      'form.tabJson': '② JSON 붙여넣기',
+      'form.name': '이름',
+      'form.namePh': '예: 유진',
+      'form.date': '테스트 날짜',
+      'form.age': '연령군',
+      'form.purpose': '목적',
+      'form.scores': '점수 4종 (각 0~5점 · 합계 20점)',
+      'form.totalAuto': '합계',
+      'form.level': '레벨',
+      'form.borderline': '경계 여부',
+      'form.signal': '상태 신호',
+      'form.signalPh': '예: 단답 / 지연 / 긴장',
+      'form.shift': '난이도 전환',
+      'form.shiftPh': '전환 횟수 및 계기',
+      'form.worked': '효과적 전략',
+      'form.failed': '실패 전략',
+      'form.candidate': '플레이북 후보',
+      'form.placement': '추천 반',
+      'form.placementPh': '예: 유진 — 초급반(기초 다지기) 추천. 끝까지 밝게 응대.',
+      'form.jsonLabel': 'v2 프로토콜 고정 JSON 1건을 그대로 붙여넣으면 자동 파싱해 등록합니다.',
+      'form.jsonHelp': '[ ... ] 배열로 여러 건을 한 번에 붙여넣어도 모두 등록됩니다.',
+      'form.jsonPh': '{"interview_id":"20261227_005","date":"2026-12-27","age_group":"성인","purpose":"일반회화","estimated_level":"초급","borderline_flag":"아니오","scores_20pt":{"comprehension":2,"fluency":2,"grammar_vocab":2,"interaction":2,"total":8},"state_signal":"안정","difficulty_shift":"...","worked_strategy":"...","failed_strategy":"...","playbook_candidate":"...","recommended_placement":"이름 — 추천 반 요약"}',
+      'form.jsonBtn': 'JSON 불러오기',
+      'form.errRequired': '이름 또는 추천 반을 입력해 주세요.',
+      'form.errJson': 'JSON을 해석하지 못했습니다: {msg}',
+      'form.errJsonShape': '인터뷰 1건에 해당하는 JSON 객체(또는 객체 배열)가 아닙니다.',
+      'form.saved': '기록을 저장했습니다.',
+      'form.updated': '기록을 수정했습니다.',
+      'form.imported': '{n}건을 등록했습니다.',
+      'confirm.title': '기록 삭제',
+      'confirm.msg': '"{name}" 기록을 삭제할까요? 되돌릴 수 없습니다.',
+      'confirm.ok': '삭제',
+      'toast.deleted': '기록을 삭제했습니다.',
+      'toast.csv': 'CSV를 내보냈습니다 (UTF-8 BOM · 13컬럼).',
+      'footer.note': '기록은 이 브라우저(localStorage)에만 저장됩니다 · CSV는 UTF-8 BOM으로 내보내 엑셀·구글 시트에서 한글이 깨지지 않습니다.',
+      'opt.age.studentAll': '학생(초/중/고)',
+      'opt.age.studentElem': '학생(초)',
+      'opt.age.studentMid': '학생(중)',
+      'opt.age.studentHigh': '학생(고)',
+      'opt.age.adult': '성인',
+      'opt.purpose.conv': '일반회화',
+      'opt.purpose.school': '내신',
+      'opt.purpose.biz': '비즈니스',
+      'opt.purpose.interview': '면접',
+      'opt.purpose.etc': '기타',
+      'opt.level.low': '초급',
+      'opt.level.mid': '중급',
+      'opt.level.high': '상급',
+      'opt.border.no': '아니오',
+      'opt.border.up': '예(상향 경계)',
+      'opt.border.down': '예(하향 경계)',
+      'opt.border.retest': '예(미완료·재대기)'
+    },
+    en: {
+      docTitle: '📞 Phone English Level Test (Manager Minji)',
+      back: '← Management Portal',
+      title: '📞 Phone English Level Test (Manager Minji)',
+      subtitle: 'SEA Global Buddy Team · Dashboard for Manager Minji',
+      'btn.add': '+ Add New Record',
+      'btn.csv': 'Export CSV',
+      'stat.total': '📋 Total Tests',
+      'stat.totalUnit': 'tests',
+      'stat.totalSub': 'Completed {done} · Incomplete {inc}',
+      'stat.mix': '🧑‍🎓 Students / Adults',
+      'stat.mixStudentWord': 'Students',
+      'stat.mixAdultWord': 'Adults',
+      'stat.avg': '⭐ Avg. Completed Score',
+      'stat.avgUnit': '/ 20',
+      'stat.avgSub': 'Based on {n} completed (0 excluded)',
+      'stat.level': '📊 Beginner / Intermediate / Advanced',
+      'playbook.title': '📘 Playbook — Core Operating Rules',
+      'playbook.hint': 'Phone English Level Test v2 · Adaptive Probing Protocol at a glance',
+      'playbook.collapse': 'Hide ▲',
+      'playbook.expand': 'Show ▼',
+      'playbook.r1t': '⏱️ Wrap up beginners within 4–5 min',
+      'playbook.r1d': 'For a beginner student, confirm the ceiling within 4–5 minutes and finish on a positive note. (Intermediate 5–6 min · Advanced 7–8 min)',
+      'playbook.r2t': '🤫 7 seconds of silence → check in right away',
+      'playbook.r2d': 'If silence or "hmm…" lasts 7+ seconds, do not wait — check in at once: "Did it not come through? Take your time, and simple words are fine!"',
+      'playbook.r3t': '1️⃣ First question: just one, kept short',
+      'playbook.r3d': 'The first question is always a single question. One question per turn as a rule (two at most), and aim for the other person to talk 60% or more.',
+      'playbook.r4t': '🅰️🅱️ Offer an A vs B choice first',
+      'playbook.r4d': 'For beginners, offer choices first (pizza or chicken) with 1–2 keyword hints. Keep each sentence within 8–12 words.',
+      'playbook.r5t': '🔁 When to switch difficulty',
+      'playbook.r5d': '3 turns stuck or hesitating at the same level → step down one level at once / 2 turns cleared comfortably → step up one level at once. Correct errors only through a soft recast.',
+      'playbook.note': 'Internal read before every turn (Phase 1): comprehension signal · affect & pace · language ceiling · segment context — for students (elementary/middle/high) and adults, by purpose (school exam, general conversation, business, interview).',
+      'tabs.all': 'All',
+      'tabs.student': 'Students',
+      'tabs.adult': 'Adults',
+      'tabs.border': 'Borderline · Retest',
+      'search.placeholder': 'Search name or recommended class',
+      'list.title': 'Test Records',
+      'list.count': '{shown} / {total}',
+      'list.empty': 'No records match the current filter.',
+      'badge.student': 'Student',
+      'badge.adult': 'Adult',
+      'badge.incomplete': 'Incomplete',
+      'status.up': 'Borderline · Up',
+      'status.down': 'Borderline · Down',
+      'status.retest': 'Retest · Incomplete',
+      'status.border': 'Borderline',
+      'card.rec': 'Recommended class',
+      'detail.scores': 'Section Scores',
+      'detail.incompleteNote': 'This test was not completed — no score was recorded.',
+      'score.comprehension': 'Comprehension',
+      'score.fluency': 'Fluency',
+      'score.grammar_vocab': 'Grammar · Vocab',
+      'score.interaction': 'Interaction',
+      'detail.state': 'State Signal',
+      'detail.borderline': 'Borderline',
+      'detail.purpose': 'Purpose',
+      'detail.date': 'Test Date',
+      'detail.shift': 'Difficulty Shift',
+      'detail.worked': '✅ What Worked',
+      'detail.failed': '⚠️ What to Avoid',
+      'detail.candidate': '💡 Playbook Candidate',
+      'detail.placement': 'Recommended Placement',
+      'detail.id': 'Record ID',
+      'btn.close': 'Close',
+      'btn.edit': '✏️ Edit',
+      'btn.delete': '🗑 Delete',
+      'btn.save': 'Save Record',
+      'btn.saveEdit': 'Save Changes',
+      'btn.cancel': 'Cancel',
+      'form.titleAdd': '+ Add New Record',
+      'form.titleEdit': 'Edit Record',
+      'form.tabManual': '① Manual Entry',
+      'form.tabJson': '② Paste JSON',
+      'form.name': 'Name',
+      'form.namePh': 'e.g. Yujin',
+      'form.date': 'Test Date',
+      'form.age': 'Age Group',
+      'form.purpose': 'Purpose',
+      'form.scores': 'Four Scores (0–5 each · 20 total)',
+      'form.totalAuto': 'Total',
+      'form.level': 'Level',
+      'form.borderline': 'Borderline',
+      'form.signal': 'State Signal',
+      'form.signalPh': 'e.g. Short answers / Hesitation',
+      'form.shift': 'Difficulty Shift',
+      'form.shiftPh': 'Number of switches and what triggered them',
+      'form.worked': 'What Worked',
+      'form.failed': 'What to Avoid',
+      'form.candidate': 'Playbook Candidate',
+      'form.placement': 'Recommended Placement',
+      'form.placementPh': 'e.g. Yujin — Beginner class (building basics) recommended. Stayed bright to the end.',
+      'form.jsonLabel': 'Paste one record of the v2 protocol fixed JSON and it will be parsed and registered automatically.',
+      'form.jsonHelp': 'You can also paste an array [ ... ] to register several records at once.',
+      'form.jsonPh': '{"interview_id":"20261227_005","date":"2026-12-27","age_group":"Adult","purpose":"General Conversation","estimated_level":"Beginner","borderline_flag":"No","scores_20pt":{"comprehension":2,"fluency":2,"grammar_vocab":2,"interaction":2,"total":8},"state_signal":"Steady","difficulty_shift":"...","worked_strategy":"...","failed_strategy":"...","playbook_candidate":"...","recommended_placement":"Name — recommended class summary"}',
+      'form.jsonBtn': 'Import JSON',
+      'form.errRequired': 'Please enter a name or a recommended placement.',
+      'form.errJson': 'Could not parse JSON: {msg}',
+      'form.errJsonShape': 'This is not a JSON object (or an array of objects) for an interview record.',
+      'form.saved': 'Record saved.',
+      'form.updated': 'Record updated.',
+      'form.imported': 'Imported {n} record(s).',
+      'confirm.title': 'Delete Record',
+      'confirm.msg': 'Delete the "{name}" record? This cannot be undone.',
+      'confirm.ok': 'Delete',
+      'toast.deleted': 'Record deleted.',
+      'toast.csv': 'CSV exported (UTF-8 BOM · 13 columns).',
+      'footer.note': 'Records are stored only in this browser (localStorage) · CSV is exported with UTF-8 BOM so Korean text opens cleanly in Excel and Google Sheets.',
+      'opt.age.studentAll': 'Student (Elem/Mid/High)',
+      'opt.age.studentElem': 'Student (Elementary)',
+      'opt.age.studentMid': 'Student (Middle)',
+      'opt.age.studentHigh': 'Student (High)',
+      'opt.age.adult': 'Adult',
+      'opt.purpose.conv': 'General Conversation',
+      'opt.purpose.school': 'School Exam Prep',
+      'opt.purpose.biz': 'Business',
+      'opt.purpose.interview': 'Interview',
+      'opt.purpose.etc': 'Other',
+      'opt.level.low': 'Beginner',
+      'opt.level.mid': 'Intermediate',
+      'opt.level.high': 'Advanced',
+      'opt.border.no': 'No',
+      'opt.border.up': 'Yes (borderline, upward)',
+      'opt.border.down': 'Yes (borderline, downward)',
+      'opt.border.retest': 'Yes (incomplete · retest pending)'
+    }
+  };
+
+  var state = {
+    lang: 'ko',
+    records: [],
+    filter: 'all',
+    query: '',
+    detailId: null,
+    formMode: 'add',
+    formTab: 'manual',
+    editUid: null,
+    pendingDelete: null,
+    playbookOpen: true
+  };
+
+  /* ===== Helpers ===== */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function t(key, vars) {
+    var dict = I18N[state.lang] || I18N.ko;
+    var s = dict[key];
+    if (s == null) s = I18N.ko[key];
+    if (s == null) s = key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(String(vars[k])); });
+    }
+    return s;
+  }
+  function todaySeoul() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      var p = function (k) { var f = parts.filter(function (x) { return x.type === k; })[0]; return f ? f.value : ''; };
+      return p('year') + '-' + p('month') + '-' + p('day');
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+  }
+  function newUid() {
+    return 'r_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+  function clampScore(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return 0;
+    n = Math.round(n);
+    if (n < 0) n = 0;
+    if (n > 5) n = 5;
+    return n;
+  }
+  function pad3(n) { var s = String(n); while (s.length < 3) s = '0' + s; return s; }
+
+  /* ===== Language-specific field helpers ===== */
+  function isStudentRecord(r) {
+    return /학생|student/i.test(String(r.age_group || ''));
+  }
+  function levelKey(level) {
+    var s = String(level || '');
+    if (s.indexOf('중급') >= 0 || /intermediate/i.test(s)) return 'mid';
+    if (s.indexOf('상급') >= 0 || /advanced/i.test(s)) return 'high';
+    return 'low';
+  }
+  function levelEn(level) {
+    var k = levelKey(level);
+    return k === 'mid' ? 'Intermediate' : (k === 'high' ? 'Advanced' : 'Beginner');
+  }
+  function ageEn(age) {
+    var s = String(age || '');
+    if (/성인|adult/i.test(s)) return 'Adult';
+    if (s.indexOf('초') >= 0 && s.indexOf('중') >= 0) return 'Student (Elem/Mid/High)';
+    if (s.indexOf('고') >= 0) return 'Student (High)';
+    if (s.indexOf('중') >= 0) return 'Student (Middle)';
+    if (s.indexOf('초') >= 0) return 'Student (Elementary)';
+    return 'Student';
+  }
+  function ageShort(r) {
+    return isStudentRecord(r) ? t('badge.student') : t('badge.adult');
+  }
+  function ageFull(r) {
+    if (state.lang === 'en') return (r.en && r.en.age_group) || ageEn(r.age_group);
+    return r.age_group || '';
+  }
+  function levelFull(r) {
+    if (state.lang === 'en') return (r.en && r.en.estimated_level) || levelEn(r.estimated_level);
+    return r.estimated_level || '';
+  }
+  function purposeEn(p) {
+    var s = String(p || '');
+    if (s.indexOf('일반회화') >= 0 || /general/i.test(s)) return 'General Conversation';
+    if (s.indexOf('내신') >= 0 || /school/i.test(s)) return 'School Exam Prep';
+    if (s.indexOf('비즈니스') >= 0 || /business/i.test(s)) return 'Business';
+    if (s.indexOf('면접') >= 0 || /interview/i.test(s)) return 'Interview';
+    if (s.indexOf('기타') >= 0 || /other/i.test(s)) return 'Other';
+    return s || 'General Conversation';
+  }
+  function stateEn(s) {
+    var s2 = String(s || '');
+    var map = { '단답': 'Short answers', '지연': 'Hesitation', '긴장': 'Nervous', '과잉자신감': 'Overconfident', '소음': 'Noise', '안정': 'Steady', '미전환': 'No switch' };
+    if (map[s2]) return map[s2];
+    if (/단답|short answer/i.test(s2)) return 'Short answers';
+    if (/지연|hesitat/i.test(s2)) return 'Hesitation';
+    if (/긴장|nervous/i.test(s2)) return 'Nervous';
+    return s2;
+  }
+  function borderlineEn(flag) {
+    var f = String(flag || '').trim();
+    if (!f || f === '아니오' || /^no$/i.test(f)) return 'No';
+    if (f.indexOf('1분20초') >= 0) return 'Yes (incomplete · stopped at 1 min 20 sec)';
+    if (f.indexOf('미완료') >= 0 || f.indexOf('재대기') >= 0 || /retest|incomplete/i.test(f)) return 'Yes (incomplete · retest pending)';
+    if (f.indexOf('상향') >= 0 || /upward/i.test(f)) return 'Yes (borderline, upward)';
+    if (f.indexOf('하향') >= 0 || /downward/i.test(f)) return 'Yes (borderline, downward)';
+    return 'Yes (borderline)';
+  }
+  function loc(r, field) {
+    if (state.lang === 'en') {
+      if (r.en && typeof r.en[field] === 'string' && r.en[field]) return r.en[field];
+      switch (field) {
+        case 'age_group': return ageEn(r.age_group);
+        case 'purpose': return purposeEn(r.purpose);
+        case 'estimated_level': return levelEn(r.estimated_level);
+        case 'borderline_flag': return borderlineEn(r.borderline_flag);
+        case 'state_signal': return stateEn(r.state_signal);
+        case 'name': return r.name || '';
+      }
+    }
+    if (field === 'name') return r.name || '';
+    return r[field] == null ? '' : String(r[field]);
+  }
+  function diffLocale(r, field) { return String(r[field] == null ? '' : r[field]); }
+
+  function shortClassText(placement) {
+    var s = String(placement || '').trim();
+    var idx = s.search(/[—–]/);
+    if (idx >= 0) {
+      s = s.slice(idx + 1).trim();
+    } else {
+      var m = s.match(/^[^,:]{1,30}[:\-]\s*(.+)$/);
+      if (m) s = m[1].trim();
+    }
+    var cut = s.indexOf('. ');
+    if (cut >= 0) s = s.slice(0, cut);
+    if (s.length > 90) s = s.slice(0, 88) + '…';
+    return s.replace(/\.$/, '');
+  }
+  function placementShort(r) {
+    if (state.lang === 'en') {
+      if (r.en && r.en.placement_short) return r.en.placement_short;
+      return shortClassText(loc(r, 'recommended_placement'));
+    }
+    if (r.placement_short) return r.placement_short;
+    return shortClassText(r.recommended_placement);
+  }
+  function statusInfo(r) {
+    var f = String(r.borderline_flag || '').trim();
+    if (!f || f === '아니오' || /^no$/i.test(f)) return null;
+    if (f.indexOf('미완료') >= 0 || f.indexOf('재대기') >= 0 || f.indexOf('중단') >= 0 || /retest|incomplete|stopped/i.test(f)) return { cls: 'retest', text: t('status.retest') };
+    if (f.indexOf('상향') >= 0 || /upward|\(up\b/i.test(f)) return { cls: 'up', text: t('status.up') };
+    if (f.indexOf('하향') >= 0 || /downward|\(down\b/i.test(f)) return { cls: 'down', text: t('status.down') };
+    return { cls: 'border', text: t('status.border') };
+  }
+  function isBorderOrRetest(r) {
+    var f = String(r.borderline_flag || '').trim();
+    return !!f && f !== '아니오' && !/^no$/i.test(f);
+  }
+
+  /* ===== Records: normalize / load / save ===== */
+  function extractName(placement) {
+    var p = String(placement || '').trim();
+    if (!p) return '';
+    var m = p.split(/\s*[—–]\s*|\s+-\s+|\s*:\s*/);
+    return String(m[0] || '').trim();
+  }
+  function normalizeRecord(raw) {
+    var r = {};
+    Object.keys(raw || {}).forEach(function (k) { r[k] = raw[k]; });
+    r.interview_id = r.interview_id ? String(r.interview_id).trim() : '';
+    r.date = r.date ? String(r.date).trim() : todaySeoul();
+    r.age_group = r.age_group ? String(r.age_group).trim() : '성인';
+    r.purpose = r.purpose ? String(r.purpose).trim() : '일반회화';
+    r.estimated_level = r.estimated_level ? String(r.estimated_level).trim() : '초급';
+    r.borderline_flag = r.borderline_flag ? String(r.borderline_flag).trim() : '아니오';
+    var s = r.scores_20pt || {};
+    var sc = {
+      comprehension: clampScore(s.comprehension),
+      fluency: clampScore(s.fluency),
+      grammar_vocab: clampScore(s.grammar_vocab),
+      interaction: clampScore(s.interaction)
+    };
+    var given = Number(s.total);
+    var sum = sc.comprehension + sc.fluency + sc.grammar_vocab + sc.interaction;
+    var total = sum > 0 ? sum : (isFinite(given) && given > 0 ? Math.max(0, Math.min(20, Math.round(given))) : 0);
+    r.scores_20pt = { comprehension: sc.comprehension, fluency: sc.fluency, grammar_vocab: sc.grammar_vocab, interaction: sc.interaction, total: total };
+    r.state_signal = r.state_signal == null ? '' : String(r.state_signal);
+    r.difficulty_shift = r.difficulty_shift == null ? '' : String(r.difficulty_shift);
+    r.worked_strategy = r.worked_strategy == null ? '' : String(r.worked_strategy);
+    r.failed_strategy = r.failed_strategy == null ? '' : String(r.failed_strategy);
+    r.playbook_candidate = r.playbook_candidate == null ? '' : String(r.playbook_candidate);
+    r.recommended_placement = r.recommended_placement == null ? '' : String(r.recommended_placement);
+    r.name = r.name ? String(r.name).trim() : extractName(r.recommended_placement);
+    if (!r.uid) r.uid = newUid();
+    if (!(r.en && typeof r.en === 'object')) r.en = null;
+    return r;
+  }
+  function nextInterviewId(dateStr) {
+    var key = String(dateStr || todaySeoul()).replace(/[^0-9]/g, '').slice(0, 8);
+    if (key.length < 8) key = todaySeoul().replace(/-/g, '');
+    var max = 0;
+    state.records.forEach(function (r) {
+      var id = String(r.interview_id || '');
+      if (id.indexOf(key + '_') === 0) {
+        var n = parseInt(id.slice(key.length + 1), 10);
+        if (isFinite(n) && n > max) max = n;
+      }
+    });
+    return key + '_' + pad3(max + 1);
+  }
+  function ensureInterviewId(r) {
+    if (!r.interview_id) {
+      r.interview_id = nextInterviewId(r.date);
+      return;
+    }
+    var conflict = state.records.filter(function (x) { return x !== r && x.interview_id === r.interview_id; }).length > 0;
+    if (conflict) r.interview_id = nextInterviewId(r.date);
+  }
+  function saveRecords() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records)); } catch (e) { /* storage unavailable */ }
+  }
+  function loadRecords() {
+    var stored = null;
+    try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { stored = null; }
+    if (stored) {
+      try {
+        var arr = JSON.parse(stored);
+        if (Array.isArray(arr)) {
+          state.records = arr.map(normalizeRecord);
+          return;
+        }
+      } catch (e) { /* fall through to seed */ }
+    }
+    state.records = SEED_RECORDS.map(function (x) { return JSON.parse(JSON.stringify(x)); }).map(normalizeRecord);
+  }
+  function loadLang() {
+    var l = null;
+    try { l = localStorage.getItem(LANG_KEY); } catch (e) { l = null; }
+    state.lang = (l === 'en') ? 'en' : 'ko';
+  }
+
+  /* ===== DOM refs ===== */
+  var statsEl = $('stats');
+  var tabsEl = $('tabs');
+  var cardsEl = $('cards');
+  var listCountEl = $('listCount');
+  var searchInput = $('searchInput');
+  var playbookEl = $('playbook');
+  var playbookToggle = $('playbookToggle');
+  var playbookToggleLabel = $('playbookToggleLabel');
+  var langKo = $('langKo');
+  var langEn = $('langEn');
+  var addBtn = $('addBtn');
+  var csvBtn = $('csvBtn');
+  var detailModal = $('detailModal');
+  var detailName = $('detailName');
+  var detailBadges = $('detailBadges');
+  var detailBody = $('detailBody');
+  var detailClose = $('detailClose');
+  var detailCloseX = $('detailCloseX');
+  var detailEdit = $('detailEdit');
+  var detailDelete = $('detailDelete');
+  var formModal = $('formModal');
+  var formTitle = $('formTitle');
+  var formCloseX = $('formCloseX');
+  var formTabs = $('formTabs');
+  var tabManual = $('tabManual');
+  var tabJson = $('tabJson');
+  var manualPane = $('manualPane');
+  var jsonPane = $('jsonPane');
+  var recordForm = $('recordForm');
+  var formMsg = $('formMsg');
+  var jsonMsg = $('jsonMsg');
+  var formSubmit = $('formSubmit');
+  var formCancel = $('formCancel');
+  var jsonCancel = $('jsonCancel');
+  var jsonSubmit = $('jsonSubmit');
+  var jsonInput = $('jsonInput');
+  var confirmModal = $('confirmModal');
+  var confirmMsg = $('confirmMsg');
+  var confirmOk = $('confirmOk');
+  var confirmCancel = $('confirmCancel');
+  var toastEl = $('toast');
+  var toastTimer = null;
+
+  var fName = $('fName'), fDate = $('fDate'), fAge = $('fAge'), fPurpose = $('fPurpose'),
+    fComp = $('fComp'), fFlu = $('fFlu'), fGram = $('fGram'), fInter = $('fInter'), fTotal = $('fTotal'),
+    fLevel = $('fLevel'), fBorder = $('fBorder'), fSignal = $('fSignal'), fShift = $('fShift'),
+    fWorked = $('fWorked'), fFailed = $('fFailed'), fCand = $('fCand'), fPlacement = $('fPlacement');
+
+  /* ===== i18n application ===== */
+  function applyI18n() {
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+      if (I18N[state.lang][key] != null || I18N.ko[key] != null) nodes[i].textContent = t(key);
+    }
+    var phNodes = document.querySelectorAll('[data-i18n-ph]');
+    for (var j = 0; j < phNodes.length; j++) phNodes[j].setAttribute('placeholder', t(phNodes[j].getAttribute('data-i18n-ph')));
+    var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var k = 0; k < ariaNodes.length; k++) ariaNodes[k].setAttribute('aria-label', t(ariaNodes[k].getAttribute('data-i18n-aria')));
+    var dynOpts = document.querySelectorAll('option[data-dynamic]');
+    for (var m = 0; m < dynOpts.length; m++) {
+      var o = dynOpts[m];
+      var v = o.value;
+      if (state.lang === 'en') {
+        if (o.parentNode === fBorder) o.textContent = borderlineEn(v);
+        else if (o.parentNode === fAge) o.textContent = ageEn(v);
+        else if (o.parentNode === fPurpose) o.textContent = purposeEn(v);
+        else if (o.parentNode === fLevel) o.textContent = levelEn(v);
+      } else {
+        o.textContent = v;
+      }
+    }
+    document.title = t('docTitle');
+    document.documentElement.setAttribute('lang', state.lang === 'en' ? 'en' : 'ko');
+    langKo.classList.toggle('active', state.lang === 'ko');
+    langEn.classList.toggle('active', state.lang === 'en');
+    langKo.setAttribute('aria-pressed', state.lang === 'ko' ? 'true' : 'false');
+    langEn.setAttribute('aria-pressed', state.lang === 'en' ? 'true' : 'false');
+  }
+
+  /* ===== Stats ===== */
+  function computeStats() {
+    var recs = state.records;
+    var total = recs.length;
+    var students = 0;
+    var levels = { low: 0, mid: 0, high: 0 };
+    var completed = 0;
+    var sum = 0;
+    var border = 0;
+    recs.forEach(function (r) {
+      if (isStudentRecord(r)) students++;
+      levels[levelKey(r.estimated_level)]++;
+      var sc = r.scores_20pt || {};
+      if (Number(sc.total) > 0) { completed++; sum += Number(sc.total); }
+      if (isBorderOrRetest(r)) border++;
+    });
+    return {
+      total: total,
+      students: students,
+      adults: total - students,
+      completed: completed,
+      incomplete: total - completed,
+      avg: completed ? (sum / completed) : 0,
+      levels: levels,
+      border: border
+    };
+  }
+  function pct(part, whole) { return whole > 0 ? Math.round((part / whole) * 1000) / 10 : 0; }
+  function segWidth(p) { return Math.max(0, Math.min(100, p)) + '%'; }
+
+  function renderStats() {
+    var s = computeStats();
+    var avgText = s.completed ? (Math.round(s.avg * 10) / 10).toFixed(1) : '—';
+    var lv = s.levels;
+    var lvTotal = lv.low + lv.mid + lv.high;
+    var html = '';
+
+    html += '<div class="stat" style="--accent:#6366F1">'
+      + '<div class="stat-label">' + esc(t('stat.total')) + '</div>'
+      + '<div class="stat-value"><span class="stat-num" id="statTotal">' + s.total + '</span><span class="stat-unit">' + esc(t('stat.totalUnit')) + '</span></div>'
+      + '<div class="stat-sub">' + esc(t('stat.totalSub', { done: s.completed, inc: s.incomplete })) + '</div>'
+      + '</div>';
+
+    html += '<div class="stat" style="--accent:#38BDF8">'
+      + '<div class="stat-label">' + esc(t('stat.mix')) + '</div>'
+      + '<div class="stat-value"><span class="stat-unit">' + esc(t('stat.mixStudentWord')) + '</span> <span class="stat-num" id="statStudents">' + s.students + '</span><span class="stat-sep">·</span><span class="stat-unit">' + esc(t('stat.mixAdultWord')) + '</span> <span class="stat-num" id="statAdults">' + s.adults + '</span></div>'
+      + '<div class="split-bar">'
+      + (s.total > 0 ? '<span class="seg" style="width:' + segWidth(pct(s.students, s.total)) + '%;background:#38BDF8"></span><span class="seg" style="width:' + segWidth(pct(s.adults, s.total)) + '%;background:#F472B6"></span>' : '')
+      + '</div>'
+      + '</div>';
+
+    html += '<div class="stat" style="--accent:#34D399">'
+      + '<div class="stat-label">' + esc(t('stat.avg')) + '</div>'
+      + '<div class="stat-value"><span class="stat-num" id="statAvg">' + avgText + '</span><span class="stat-unit">' + esc(t('stat.avgUnit')) + '</span></div>'
+      + '<div class="stat-sub">' + esc(t('stat.avgSub', { n: s.completed })) + '</div>'
+      + '</div>';
+
+    html += '<div class="stat" style="--accent:#FBBF24">'
+      + '<div class="stat-label">' + esc(t('stat.level')) + '</div>'
+      + '<div class="split-bar">'
+      + (lvTotal > 0
+        ? '<span class="seg" style="width:' + segWidth(pct(lv.low, lvTotal)) + '%;background:#34D399"></span><span class="seg" style="width:' + segWidth(pct(lv.mid, lvTotal)) + '%;background:#818CF8"></span><span class="seg" style="width:' + segWidth(pct(lv.high, lvTotal)) + '%;background:#FBBF24"></span>'
+        : '')
+      + '</div>'
+      + '<div class="legend">'
+      + '<span><i class="dot" style="background:#34D399"></i>' + esc(t('opt.level.low')) + ' <b id="statLow">' + lv.low + '</b></span>'
+      + '<span><i class="dot" style="background:#818CF8"></i>' + esc(t('opt.level.mid')) + ' <b id="statMid">' + lv.mid + '</b></span>'
+      + '<span><i class="dot" style="background:#FBBF24"></i>' + esc(t('opt.level.high')) + ' <b id="statHigh">' + lv.high + '</b></span>'
+      + '</div>'
+      + '</div>';
+
+    statsEl.innerHTML = html;
+  }
+
+  /* ===== Tabs & filter ===== */
+  function renderTabs() {
+    var s = computeStats();
+    var tabs = [
+      { id: 'all', label: t('tabs.all'), count: s.total },
+      { id: 'student', label: t('tabs.student'), count: s.students },
+      { id: 'adult', label: t('tabs.adult'), count: s.adults },
+      { id: 'border', label: t('tabs.border'), count: s.border }
+    ];
+    tabsEl.innerHTML = tabs.map(function (tb) {
+      return '<button type="button" class="tab' + (state.filter === tb.id ? ' active' : '') + '" role="tab" aria-selected="' + (state.filter === tb.id ? 'true' : 'false') + '" data-filter="' + tb.id + '">'
+        + esc(tb.label) + '<span class="cnt">' + tb.count + '</span></button>';
+    }).join('');
+  }
+  function filteredRecords() {
+    var q = state.query.trim().toLowerCase();
+    return state.records.filter(function (r) {
+      if (state.filter === 'student' && !isStudentRecord(r)) return false;
+      if (state.filter === 'adult' && isStudentRecord(r)) return false;
+      if (state.filter === 'border' && !isBorderOrRetest(r)) return false;
+      if (!q) return true;
+      var hay = [r.name, r.en && r.en.name, r.recommended_placement, r.en && r.en.recommended_placement, r.en && r.en.placement_short, r.interview_id, r.date, r.state_signal]
+        .filter(function (x) { return !!x; }).join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  }
+
+  /* ===== Cards ===== */
+  function cardHtml(r) {
+    var total = r.scores_20pt.total;
+    var st = statusInfo(r);
+    var lk = levelKey(r.estimated_level);
+    var isStu = isStudentRecord(r);
+    var meta = [r.date, r.interview_id, loc(r, 'state_signal')].filter(function (x) { return !!x; }).join(' · ');
+    var badges = '<span class="badge badge-age ' + (isStu ? 'student' : 'adult') + '">' + esc(ageShort(r)) + '</span>'
+      + '<span class="badge badge-level ' + lk + '">' + esc(levelFull(r)) + '</span>'
+      + (st ? '<span class="badge badge-status ' + st.cls + '">' + esc(st.text) + '</span>' : '');
+    var scoreBadge = total > 0
+      ? '<span class="badge badge-score">' + total + '/20</span>'
+      : '<span class="badge badge-score incomplete">' + esc(t('badge.incomplete')) + '</span>';
+    return '<article class="card" data-uid="' + esc(r.uid) + '" tabindex="0" role="button" aria-label="' + esc(loc(r, 'name')) + '">'
+      + '<div class="card-top">'
+      + '  <div class="card-title-row"><h3 class="card-name">' + esc(loc(r, 'name') || '—') + '</h3><div class="badges">' + badges + '</div></div>'
+      + '  ' + scoreBadge
+      + '</div>'
+      + '<p class="card-rec"><span class="rec-label">' + esc(t('card.rec')) + '</span>' + esc(placementShort(r)) + '</p>'
+      + '<div class="card-bottom">'
+      + '  <span class="card-meta">' + esc(meta) + '</span>'
+      + '  <div class="card-actions">'
+      + '    <button type="button" class="icon-btn" data-action="edit" aria-label="' + esc(t('btn.edit')) + '">✏️</button>'
+      + '    <button type="button" class="icon-btn del" data-action="delete" aria-label="' + esc(t('btn.delete')) + '">🗑</button>'
+      + '  </div>'
+      + '</div>'
+      + '</article>';
+  }
+  function renderCards() {
+    var list = filteredRecords();
+    var total = state.records.length;
+    listCountEl.textContent = t('list.count', { shown: list.length, total: total });
+    if (!list.length) {
+      cardsEl.innerHTML = '<div class="empty">' + esc(t('list.empty')) + '</div>';
+      return;
+    }
+    cardsEl.innerHTML = list.map(cardHtml).join('');
+  }
+
+  /* ===== Detail modal ===== */
+  function findRecord(uid) {
+    for (var i = 0; i < state.records.length; i++) if (state.records[i].uid === uid) return state.records[i];
+    return null;
+  }
+  var SCORE_ROWS = [
+    { key: 'comprehension', color: '#38BDF8' },
+    { key: 'fluency', color: '#818CF8' },
+    { key: 'grammar_vocab', color: '#34D399' },
+    { key: 'interaction', color: '#FBBF24' }
+  ];
+  function renderDetail() {
+    var r = findRecord(state.detailId);
+    if (!r) return;
+    var sc = r.scores_20pt;
+    var total = sc.total;
+    detailName.textContent = loc(r, 'name') || '—';
+
+    var st = statusInfo(r);
+    var lk = levelKey(r.estimated_level);
+    detailBadges.innerHTML = '<span class="badge badge-age ' + (isStudentRecord(r) ? 'student' : 'adult') + '">' + esc(ageFull(r)) + '</span>'
+      + '<span class="badge badge-level ' + lk + '">' + esc(levelFull(r)) + '</span>'
+      + (total > 0
+        ? '<span class="badge badge-score">' + total + '/20</span>'
+        : '<span class="badge badge-score incomplete">' + esc(t('badge.incomplete')) + '</span>')
+      + (st ? '<span class="badge badge-status ' + st.cls + '">' + esc(st.text) + '</span>' : '');
+
+    var bars = SCORE_ROWS.map(function (row) {
+      var v = Number(sc[row.key]) || 0;
+      var w = Math.max(0, Math.min(100, (v / 5) * 100));
+      return '<div class="score-row">'
+        + '<span class="score-label">' + esc(t('score.' + row.key)) + '</span>'
+        + '<div class="score-track"><div class="score-fill" style="width:' + w + '%;background:' + row.color + '"></div></div>'
+        + '<span class="score-val">' + v + '/5</span>'
+        + '</div>';
+    }).join('');
+
+    var html = '<div class="score-box">'
+      + '<div class="score-box-head"><span>' + esc(t('detail.scores')) + '</span><strong>' + total + ' / 20</strong></div>'
+      + bars
+      + '</div>';
+    if (total === 0) html += '<div class="detail-incomplete">' + esc(t('detail.incompleteNote')) + '</div>';
+
+    html += '<div class="detail-grid">'
+      + '<div class="info"><div class="info-label">' + esc(t('detail.state')) + '</div><div class="info-val">' + esc(loc(r, 'state_signal') || '—') + '</div></div>'
+      + '<div class="info"><div class="info-label">' + esc(t('detail.borderline')) + '</div><div class="info-val">' + esc(loc(r, 'borderline_flag') || '—') + '</div></div>'
+      + '<div class="info"><div class="info-label">' + esc(t('detail.purpose')) + '</div><div class="info-val">' + esc(loc(r, 'purpose') || '—') + '</div></div>'
+      + '<div class="info"><div class="info-label">' + esc(t('detail.date')) + '</div><div class="info-val">' + esc(r.date || '—') + '</div></div>'
+      + '<div class="info full"><div class="info-label">' + esc(t('detail.shift')) + '</div><div class="info-val">' + esc(loc(r, 'difficulty_shift') || '—') + '</div></div>'
+      + '<div class="info full worked"><div class="info-label">' + esc(t('detail.worked')) + '</div><div class="info-val">' + esc(loc(r, 'worked_strategy') || '—') + '</div></div>'
+      + '<div class="info full failed"><div class="info-label">' + esc(t('detail.failed')) + '</div><div class="info-val">' + esc(loc(r, 'failed_strategy') || '—') + '</div></div>'
+      + '<div class="info full cand"><div class="info-label">' + esc(t('detail.candidate')) + '</div><div class="info-val">' + esc(loc(r, 'playbook_candidate') || '—') + '</div></div>'
+      + '<div class="info full placement"><div class="info-label">' + esc(t('detail.placement')) + '</div><div class="info-val">' + esc(loc(r, 'recommended_placement') || '—') + '</div></div>'
+      + '</div>'
+      + '<div class="detail-meta">' + esc(t('detail.id')) + ': ' + esc(r.interview_id || '—') + '</div>';
+
+    detailBody.innerHTML = html;
+  }
+  function openDetail(uid) {
+    if (!findRecord(uid)) return;
+    state.detailId = uid;
+    renderDetail();
+    detailModal.classList.remove('hidden');
+    try { detailClose.focus(); } catch (e) {}
+  }
+  function closeDetail() {
+    state.detailId = null;
+    detailModal.classList.add('hidden');
+    detailName.textContent = '';
+    detailBadges.innerHTML = '';
+    detailBody.innerHTML = '';
+  }
+
+  /* ===== Confirm modal ===== */
+  function openConfirm(uid) {
+    var r = findRecord(uid);
+    if (!r) return;
+    state.pendingDelete = uid;
+    confirmMsg.textContent = t('confirm.msg', { name: loc(r, 'name') || '—' });
+    confirmModal.classList.remove('hidden');
+    try { confirmCancel.focus(); } catch (e) {}
+  }
+  function closeConfirm() {
+    state.pendingDelete = null;
+    confirmModal.classList.add('hidden');
+    confirmMsg.textContent = '';
+  }
+  function doDelete() {
+    var uid = state.pendingDelete;
+    if (!uid) { closeConfirm(); return; }
+    state.records = state.records.filter(function (r) { return r.uid !== uid; });
+    saveRecords();
+    closeConfirm();
+    if (state.detailId === uid) closeDetail();
+    renderAll();
+    showToast(t('toast.deleted'));
+  }
+
+  /* ===== Form modal (add / edit) ===== */
+  function showFormTab(tab) {
+    state.formTab = tab === 'json' ? 'json' : 'manual';
+    var isJson = state.formTab === 'json';
+    tabManual.classList.toggle('active', !isJson);
+    tabJson.classList.toggle('active', isJson);
+    tabManual.setAttribute('aria-selected', isJson ? 'false' : 'true');
+    tabJson.setAttribute('aria-selected', isJson ? 'true' : 'false');
+    manualPane.classList.toggle('hidden', isJson);
+    jsonPane.classList.toggle('hidden', !isJson);
+  }
+  function setMsg(el, text, kind) {
+    el.textContent = text || '';
+    el.className = 'form-msg' + (text ? (' ' + (kind || 'err')) : '');
+  }
+  function clearMsg(el) { el.textContent = ''; el.className = 'form-msg'; }
+  function ensureSelectOption(select, value) {
+    if (!value) return;
+    var exists = false;
+    for (var i = 0; i < select.options.length; i++) if (select.options[i].value === value) { exists = true; break; }
+    if (!exists) {
+      var opt = document.createElement('option');
+      opt.value = value;
+      opt.textContent = (state.lang === 'en' ? (select === fBorder ? borderlineEn(value) : value) : value);
+      opt.setAttribute('data-dynamic', '1');
+      select.appendChild(opt);
+    }
+    select.value = value;
+  }
+  function sumFormScores() {
+    return clampScore(fComp.value) + clampScore(fFlu.value) + clampScore(fGram.value) + clampScore(fInter.value);
+  }
+  function updateFormTotal() { fTotal.textContent = String(sumFormScores()); }
+  function fillForm(rec) {
+    if (rec) {
+      fName.value = rec.name || '';
+      fDate.value = rec.date || todaySeoul();
+      ensureSelectOption(fAge, rec.age_group || '성인');
+      ensureSelectOption(fPurpose, rec.purpose || '일반회화');
+      fComp.value = String(rec.scores_20pt.comprehension);
+      fFlu.value = String(rec.scores_20pt.fluency);
+      fGram.value = String(rec.scores_20pt.grammar_vocab);
+      fInter.value = String(rec.scores_20pt.interaction);
+      ensureSelectOption(fLevel, rec.estimated_level || '초급');
+      ensureSelectOption(fBorder, rec.borderline_flag || '아니오');
+      fSignal.value = rec.state_signal || '';
+      fShift.value = rec.difficulty_shift || '';
+      fWorked.value = rec.worked_strategy || '';
+      fFailed.value = rec.failed_strategy || '';
+      fCand.value = rec.playbook_candidate || '';
+      fPlacement.value = rec.recommended_placement || '';
+    } else {
+      fName.value = '';
+      fDate.value = todaySeoul();
+      fAge.value = '학생(초/중/고)';
+      fPurpose.value = '일반회화';
+      fComp.value = '0'; fFlu.value = '0'; fGram.value = '0'; fInter.value = '0';
+      fLevel.value = '초급';
+      fBorder.value = '아니오';
+      fSignal.value = ''; fShift.value = ''; fWorked.value = ''; fFailed.value = ''; fCand.value = ''; fPlacement.value = '';
+    }
+    updateFormTotal();
+  }
+  function syncFormChrome() {
+    formTitle.textContent = state.formMode === 'edit' ? t('form.titleEdit') : t('form.titleAdd');
+    formSubmit.textContent = state.formMode === 'edit' ? t('btn.saveEdit') : t('btn.save');
+  }
+  function openFormModal(mode, uid) {
+    state.formMode = mode === 'edit' ? 'edit' : 'add';
+    state.editUid = null;
+    var rec = null;
+    if (state.formMode === 'edit') {
+      rec = findRecord(uid);
+      if (!rec) return;
+      state.editUid = uid;
+    }
+    formTabs.classList.toggle('hidden', state.formMode === 'edit');
+    clearMsg(formMsg);
+    clearMsg(jsonMsg);
+    jsonInput.value = '';
+    fillForm(rec);
+    showFormTab('manual');
+    syncFormChrome();
+    formModal.classList.remove('hidden');
+    try { (state.formMode === 'edit' ? fName : fName).focus(); } catch (e) {}
+  }
+  function closeForm() {
+    formModal.classList.add('hidden');
+    state.editUid = null;
+    state.formMode = 'add';
+    clearMsg(formMsg);
+    clearMsg(jsonMsg);
+    jsonInput.value = '';
+  }
+  function submitManual(e) {
+    if (e) e.preventDefault();
+    var name = fName.value.trim();
+    var placement = fPlacement.value.trim();
+    if (!name && !placement) {
+      setMsg(formMsg, t('form.errRequired'), 'err');
+      try { fName.focus(); } catch (err) {}
+      return;
+    }
+    var sc = {
+      comprehension: clampScore(fComp.value),
+      fluency: clampScore(fFlu.value),
+      grammar_vocab: clampScore(fGram.value),
+      interaction: clampScore(fInter.value)
+    };
+    sc.total = sc.comprehension + sc.fluency + sc.grammar_vocab + sc.interaction;
+    var date = (fDate.value || '').trim() || todaySeoul();
+    var payload = {
+      date: date,
+      name: name || extractName(placement),
+      age_group: fAge.value,
+      purpose: fPurpose.value,
+      estimated_level: fLevel.value,
+      borderline_flag: fBorder.value,
+      scores_20pt: sc,
+      state_signal: fSignal.value.trim(),
+      difficulty_shift: fShift.value.trim(),
+      worked_strategy: fWorked.value.trim(),
+      failed_strategy: fFailed.value.trim(),
+      playbook_candidate: fCand.value.trim(),
+      recommended_placement: placement
+    };
+
+    if (state.formMode === 'edit' && state.editUid) {
+      var rec = findRecord(state.editUid);
+      if (rec) {
+        var oldId = rec.interview_id;
+        var oldUid = rec.uid;
+        Object.keys(payload).forEach(function (k) { rec[k] = payload[k]; });
+        rec.interview_id = oldId;
+        rec.uid = oldUid;
+        rec.en = null;
+        saveRecords();
+        closeForm();
+        renderAll();
+        showToast(t('form.updated'));
+      }
+      return;
+    }
+
+    var rec2 = normalizeRecord(payload);
+    rec2.uid = newUid();
+    rec2.en = null;
+    state.records.push(rec2);
+    ensureInterviewId(rec2);
+    saveRecords();
+    state.filter = 'all';
+    state.query = '';
+    searchInput.value = '';
+    closeForm();
+    renderAll();
+    showToast(t('form.saved'));
+  }
+  function submitJson() {
+    var txt = jsonInput.value.trim();
+    if (!txt) {
+      setMsg(jsonMsg, t('form.errJsonShape'), 'err');
+      return;
+    }
+    var data;
+    try { data = JSON.parse(txt); } catch (err) {
+      setMsg(jsonMsg, t('form.errJson', { msg: err.message || String(err) }), 'err');
+      return;
+    }
+    var items = Array.isArray(data) ? data : [data];
+    if (!items.length) { setMsg(jsonMsg, t('form.errJsonShape'), 'err'); return; }
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it || typeof it !== 'object' || Array.isArray(it)) { setMsg(jsonMsg, t('form.errJsonShape'), 'err'); return; }
+      if (!it.recommended_placement && !it.name) { setMsg(jsonMsg, t('form.errJsonShape'), 'err'); return; }
+    }
+    var added = 0;
+    items.forEach(function (it) {
+      var rec = normalizeRecord(it);
+      rec.uid = newUid();
+      state.records.push(rec);
+      ensureInterviewId(rec);
+      added++;
+    });
+    saveRecords();
+    state.filter = 'all';
+    state.query = '';
+    searchInput.value = '';
+    closeForm();
+    renderAll();
+    showToast(t('form.imported', { n: added }));
+  }
+
+  /* ===== CSV export (Raw_Log 13 columns, UTF-8 BOM) ===== */
+  function csvCell(v) {
+    var s = (v == null) ? '' : String(v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function buildCSV(includeBom) {
+    var rows = [CSV_HEADERS.map(csvCell).join(',')];
+    state.records.forEach(function (r) {
+      rows.push([
+        r.interview_id,
+        r.date,
+        loc(r, 'age_group'),
+        loc(r, 'purpose'),
+        loc(r, 'estimated_level'),
+        loc(r, 'borderline_flag'),
+        r.scores_20pt.total,
+        loc(r, 'state_signal'),
+        loc(r, 'difficulty_shift'),
+        loc(r, 'worked_strategy'),
+        loc(r, 'failed_strategy'),
+        loc(r, 'playbook_candidate'),
+        loc(r, 'recommended_placement')
+      ].map(csvCell).join(','));
+    });
+    var body = rows.join('\r\n') + '\r\n';
+    return includeBom === false ? body : '\uFEFF' + body;
+  }
+  function exportCSV() {
+    var csv = buildCSV(true);
+    var stamp = todaySeoul().replace(/-/g, '');
+    var filename = (state.lang === 'en' ? 'SEA_phone_english_level_test_' : 'SEA_전화영어_레벨테스트_') + stamp + '.csv';
+    try {
+      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      var a = document.createElement('a');
+      var url = null;
+      if (window.URL && typeof window.URL.createObjectURL === 'function') {
+        url = window.URL.createObjectURL(blob);
+        a.href = url;
+      } else {
+        a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      }
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (url && window.URL && typeof window.URL.revokeObjectURL === 'function') {
+        setTimeout(function () { try { window.URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+      }
+    } catch (e) { /* download unavailable */ }
+    showToast(t('toast.csv'));
+  }
+
+  /* ===== Toast ===== */
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.add('hidden'); }, 2600);
+  }
+
+  /* ===== Playbook toggle ===== */
+  function renderPlaybookToggle() {
+    var open = !!state.playbookOpen;
+    playbookEl.classList.toggle('collapsed', !open);
+    playbookToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    playbookToggleLabel.textContent = open ? t('playbook.collapse') : t('playbook.expand');
+  }
+
+  /* ===== Render all ===== */
+  function renderAll() {
+    applyI18n();
+    renderStats();
+    renderTabs();
+    renderCards();
+    renderPlaybookToggle();
+    if (state.detailId) {
+      if (findRecord(state.detailId)) renderDetail(); else closeDetail();
+    }
+    if (state.pendingDelete) {
+      var pr = findRecord(state.pendingDelete);
+      if (pr) confirmMsg.textContent = t('confirm.msg', { name: loc(pr, 'name') || '—' }); else closeConfirm();
+    }
+    syncFormChrome();
+  }
+
+  function setLang(lang) {
+    state.lang = (lang === 'en') ? 'en' : 'ko';
+    try { localStorage.setItem(LANG_KEY, state.lang); } catch (e) {}
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    toastEl.textContent = '';
+    toastEl.classList.add('hidden');
+    renderAll();
+  }
+
+  /* ===== Events ===== */
+  langKo.addEventListener('click', function () { setLang('ko'); });
+  langEn.addEventListener('click', function () { setLang('en'); });
+  addBtn.addEventListener('click', function () { openFormModal('add', null); });
+  csvBtn.addEventListener('click', exportCSV);
+
+  tabsEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-filter]') : null;
+    if (!btn) return;
+    state.filter = btn.getAttribute('data-filter');
+    renderTabs();
+    renderCards();
+  });
+  searchInput.addEventListener('input', function () {
+    state.query = searchInput.value || '';
+    renderCards();
+  });
+
+  cardsEl.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (!card) return;
+    var uid = card.getAttribute('data-uid');
+    var actBtn = e.target.closest ? e.target.closest('[data-action]') : null;
+    if (actBtn) {
+      var act = actBtn.getAttribute('data-action');
+      if (act === 'edit') openFormModal('edit', uid);
+      else if (act === 'delete') openConfirm(uid);
+      return;
+    }
+    openDetail(uid);
+  });
+  cardsEl.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest ? e.target.closest('.card') : null;
+    if (!card || (e.target.closest && e.target.closest('[data-action]'))) return;
+    e.preventDefault();
+    openDetail(card.getAttribute('data-uid'));
+  });
+
+  detailClose.addEventListener('click', closeDetail);
+  detailCloseX.addEventListener('click', closeDetail);
+  detailModal.addEventListener('click', function (e) { if (e.target === detailModal) closeDetail(); });
+  detailEdit.addEventListener('click', function () {
+    var uid = state.detailId;
+    closeDetail();
+    openFormModal('edit', uid);
+  });
+  detailDelete.addEventListener('click', function () {
+    var uid = state.detailId;
+    closeDetail();
+    openConfirm(uid);
+  });
+
+  confirmCancel.addEventListener('click', closeConfirm);
+  confirmOk.addEventListener('click', doDelete);
+  confirmModal.addEventListener('click', function (e) { if (e.target === confirmModal) closeConfirm(); });
+
+  formCloseX.addEventListener('click', closeForm);
+  formCancel.addEventListener('click', closeForm);
+  jsonCancel.addEventListener('click', closeForm);
+  formModal.addEventListener('click', function (e) { if (e.target === formModal) closeForm(); });
+  tabManual.addEventListener('click', function () { showFormTab('manual'); });
+  tabJson.addEventListener('click', function () { showFormTab('json'); });
+  recordForm.addEventListener('submit', submitManual);
+  jsonSubmit.addEventListener('click', submitJson);
+  [fComp, fFlu, fGram, fInter].forEach(function (inp) { inp.addEventListener('input', updateFormTotal); });
+
+  playbookToggle.addEventListener('click', function () {
+    state.playbookOpen = !state.playbookOpen;
+    renderPlaybookToggle();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    if (!confirmModal.classList.contains('hidden')) { closeConfirm(); return; }
+    if (!formModal.classList.contains('hidden')) { closeForm(); return; }
+    if (!detailModal.classList.contains('hidden')) closeDetail();
+  });
+
+  /* ===== Test hooks (read-only helpers) ===== */
+  window.SEAPhoneEnglish = {
+    CSV_HEADERS: CSV_HEADERS.slice(),
+    getRecords: function () { return JSON.parse(JSON.stringify(state.records)); },
+    getLang: function () { return state.lang; },
+    buildCSV: buildCSV
+  };
+
+  /* ===== Boot ===== */
+  loadLang();
+  loadRecords();
+  renderAll();
+})();
+</script>
+</body>
+</html>
