@@ -479,6 +479,11 @@
 
   var STORAGE_KEY = 'sea_phone_english_records_v1';
   var LANG_KEY = 'sea_phone_english_lang_v1';
+  var SEED_VERSION_KEY = 'sea_phone_english_seed_version_v1';
+  var SEED_VERSION = 2;
+  /* Seed v2 (2026-12-28): records 005–010 added to SEED_RECORDS. A browser that already had the v1 seed (001–004)
+     in localStorage gets these six records merged in once; records the user added or edited are left untouched. */
+  var SEED_V2_UIDS = ['seed_20261227_005', 'seed_20261227_006', 'seed_20261227_007', 'seed_20261227_008', 'seed_20261227_009', 'seed_20261227_010'];
   var CSV_HEADERS = ['interview_id', 'date', 'age_group', 'purpose', 'estimated_level', 'borderline_flag', 'total_score', 'state_signal', 'difficulty_shift', 'worked_strategy', 'failed_strategy', 'playbook_candidate', 'recommended_placement'];
 
   /* ===== Initial data: today's real records from sea-work/interviews-log.json (student name · scores · level · strategy summary only) ===== */
@@ -589,6 +594,175 @@
         playbook_candidate: 'After 7+ seconds of silence or continued hesitation, check in right away; the first question is always one short question.',
         recommended_placement: 'Injeong (friend) — Retest pending due to a booking guest issue (asked to reply with a convenient time).',
         placement_short: 'Retest pending — booking guest issue (time reply requested)'
+      }
+    },
+    {
+      uid: 'seed_20261227_005',
+      interview_id: '20261227_005',
+      date: '2026-12-27',
+      name: '윤영',
+      age_group: '학생(중/고)',
+      purpose: '일반회화',
+      estimated_level: '초급',
+      borderline_flag: '예(상향 경계)',
+      scores_20pt: { comprehension: 3, fluency: 2, grammar_vocab: 3, interaction: 4, total: 12 },
+      state_signal: '안정',
+      difficulty_shift: '열린 질문→선택형→이유 질문(관심사 영화) 상향 탐침 성공(3분 31초)',
+      worked_strategy: 'A vs B 선택지 후 관심사(액션영화·어벤져스·넷플릭스) 꼬리질문 + 자연스러운 recast',
+      failed_strategy: '첫 턴 열린 일상 질문(\'요즘 어떻게 지내?\')에서 \'음.\' 침묵',
+      playbook_candidate: '첫 열린 질문에서 막히면 즉시 A/B 선택지로 풀고, 관심사 포착 시 Why 질문으로 상한선을 탐침한다.',
+      recommended_placement: '윤영 — 초급 상위(중급 입문 경계) 추천. self-repair 우수, because 이유 연결·관사·과거시제·전치사(on Netflix) 보완.',
+      en: {
+        name: 'Yunyeong',
+        age_group: 'Student (Middle/High)',
+        state_signal: 'Steady',
+        difficulty_shift: 'Open question → choice → Why question (interest: movies); upward probe succeeded (3 min 31 sec)',
+        worked_strategy: 'A vs B choices followed by follow-up questions on interests (action movies · Avengers · Netflix) and natural recasts',
+        failed_strategy: 'Opened with an open everyday question ("How are you doing these days?") and got a "Hmm." silence',
+        playbook_candidate: 'If the first open question stalls, unlock it right away with an A/B choice, and once an interest is caught, probe the ceiling with a Why question.',
+        recommended_placement: 'Yunyeong — Recommended for upper Beginner (on the threshold of Intermediate). Strong self-repair; needs work on because-clauses, articles, past tense, and prepositions (on Netflix).',
+        placement_short: 'Upper Beginner class (threshold of Intermediate) recommended'
+      }
+    },
+    {
+      uid: 'seed_20261227_006',
+      interview_id: '20261227_006',
+      date: '2026-12-27',
+      name: '이서윤',
+      age_group: '학생(중)',
+      purpose: '일반회화',
+      estimated_level: '초급',
+      borderline_flag: '예(소음·끊김 중단)',
+      scores_20pt: { comprehension: 2, fluency: 2, grammar_vocab: 3, interaction: 3, total: 10 },
+      state_signal: '소음',
+      difficulty_shift: '열린 질문→선택형→과거시제→이유 질문 시도 중 음성 끊김으로 종료(3분 22초)',
+      worked_strategy: '관심사(배틀그라운드) 연결 + 첫 문장 시작 힌트(\'I usually...\', \'I started...\')',
+      failed_strategy: '음성 끊김 발생 전부터 \'Why~\'·\'When did you~\' 난이도 전환이 빨랐고, fun/funny 교정이 길어짐',
+      playbook_candidate: '되묻기(\'네?/뭐라고요?\') 2회 연속 시 실력 문제가 아닌 통화 음질·끊김 여부부터 즉시 확인한다.',
+      recommended_placement: '이서윤 — 초급 상위(임시 10/20 · 음성 끊김으로 재확인 권장). 내신 100점 대비 말하기 출력 연습 필요.',
+      en: {
+        name: 'Lee Seoyun',
+        state_signal: 'Noise',
+        borderline_flag: 'Yes (noise · call dropped)',
+        difficulty_shift: 'Open question → choice → past tense → attempting a Why question; ended when the audio dropped (3 min 22 sec)',
+        worked_strategy: 'Connected to an interest (Battlegrounds) and gave sentence-starter hints ("I usually...", "I started...")',
+        failed_strategy: 'The jump to "Why~" and "When did you~" came too quickly even before the audio dropped, and the fun/funny correction ran long',
+        playbook_candidate: 'After two "Sorry? / What?" replies in a row, check call quality or a dropped connection first rather than assuming a skill issue.',
+        recommended_placement: 'Lee Seoyun — Upper Beginner (provisional 10/20; recheck recommended due to audio dropout). Needs speaking-output practice for a 100-point school exam goal.',
+        placement_short: 'Upper Beginner (provisional 10/20 · recheck after audio dropout) recommended'
+      }
+    },
+    {
+      uid: 'seed_20261227_007',
+      interview_id: '20261227_007',
+      date: '2026-12-27',
+      name: '혜인',
+      age_group: '학생',
+      purpose: '시험/기초회화',
+      estimated_level: '초급',
+      borderline_flag: '아니오',
+      scores_20pt: { comprehension: 2, fluency: 1, grammar_vocab: 2, interaction: 3, total: 8 },
+      state_signal: '안정',
+      difficulty_shift: '열린 질문→선택형(fun/difficult, speaking/listening/words) 하향 후 마무리(2분 32초)',
+      worked_strategy: 'A vs B 선택지 질문에서 즉각 핵심 단어(Difficult, Speaking) 응답 유도 성공',
+      failed_strategy: '현재완료(\'Have you ever~\')·자유 문장 만들기 질문이 초급 학생에게 다소 높았고 음성인식(\'To.\') 혼선 발생',
+      playbook_candidate: '단어 1개 수준 학생에게는 \'Have you ever~\' 같은 현재완료를 쓰지 않고 Yes/No·따라 말하기 2턴으로 기분 좋게 끝낸다.',
+      recommended_placement: '혜인 — 초급 기초반 추천(유진 8점과 동급). Speaking 부담감 완화 및 3~4단어 기본 문장 패턴 훈련 집중.',
+      en: {
+        name: 'Hyein',
+        purpose: 'Exam / Basic Conversation',
+        state_signal: 'Steady',
+        difficulty_shift: 'Open question → choice (fun/difficult, speaking/listening/words); stepped down and wrapped up (2 min 32 sec)',
+        worked_strategy: 'A vs B choice questions quickly drew out key words (Difficult, Speaking)',
+        failed_strategy: 'The present perfect ("Have you ever~") and free sentence-building questions were a bit high for a beginner, and speech recognition garbled a word ("To.")',
+        playbook_candidate: 'For a student at the single-word level, skip the present perfect like "Have you ever~" and finish on a good note with two turns of Yes/No and repeat-after-me.',
+        recommended_placement: 'Hyein — Recommended for Beginner basics class (same level as Yujin at 8 points). Focus on easing the pressure around speaking and drilling 3–4 word basic sentence patterns.',
+        placement_short: 'Beginner basics class recommended (same level as Yujin, 8 points)'
+      }
+    },
+    {
+      uid: 'seed_20261227_008',
+      interview_id: '20261227_008',
+      date: '2026-12-27',
+      name: '미미',
+      age_group: '성인',
+      purpose: '코호트테스트',
+      estimated_level: '초급',
+      borderline_flag: '예(STT 오인식·조기종료)',
+      scores_20pt: { comprehension: 3, fluency: 2, grammar_vocab: 2, interaction: 3, total: 10 },
+      state_signal: '피로',
+      difficulty_shift: '일상 질문→A vs B 선택지(coffee/tea, green/black) 전환 중 1분 53초 상대 종료',
+      worked_strategy: '피곤하다는 응답에 자연스럽게 공감하며 선택형 질문으로 낮춰 대화 유지',
+      failed_strategy: 'STT 오인식(\'I slept\'→\'I slipped\', \'Black tea\'→\'Electric\')을 그대로 받아 엉뚱한 반응 발생',
+      playbook_candidate: '맥락상 어색한 영어 단어(slipped, electric 등)는 넘겨짚지 말고 \'Did you say slept?\'로 짧게 재확인한다.',
+      recommended_placement: '미미 — 성인 코호트 1차 완료(임시 10/20). 피곤·조기종료 및 STT 오인식으로 2차 편한 시간 재측정 권장.',
+      en: {
+        name: 'Mimi',
+        purpose: 'Cohort Test',
+        state_signal: 'Fatigue',
+        borderline_flag: 'Yes (STT misrecognition · ended early)',
+        difficulty_shift: 'Everyday question → A vs B choices (coffee/tea, green/black); the caller hung up at 1 min 53 sec mid-switch',
+        worked_strategy: 'Acknowledged the tiredness naturally and stepped down to choice questions to keep the conversation going',
+        failed_strategy: 'Took STT misrecognitions ("I slept" → "I slipped", "Black tea" → "Electric") at face value, leading to off-topic replies',
+        playbook_candidate: 'Do not guess at English words that do not fit the context (slipped, electric, etc.); briefly confirm with "Did you say slept?"',
+        recommended_placement: 'Mimi — Adult cohort test 1 completed (provisional 10/20). Fatigue, early hang-up, and STT misrecognition: a second measurement at a convenient time is recommended.',
+        placement_short: 'Adult cohort test 1 completed (provisional 10/20; second measurement recommended)'
+      }
+    },
+    {
+      uid: 'seed_20261227_009',
+      interview_id: '20261227_009',
+      date: '2026-12-27',
+      name: '미미',
+      age_group: '성인',
+      purpose: '코호트테스트',
+      estimated_level: '중급',
+      borderline_flag: '아니오',
+      scores_20pt: { comprehension: 4, fluency: 3, grammar_vocab: 4, interaction: 4, total: 15 },
+      state_signal: '안정',
+      difficulty_shift: '음식(선택)→Why 질문→과거 여행(Canada)→조건문(상급 탐침)까지 성공(2분 59초)',
+      worked_strategy: 'STT 오인식(\'With cook\'→\'국/soup\' 재확인) 완벽 적중 + 성인 일상/여행 자연 대화 + 듣기 확인 멘트',
+      failed_strategy: '없음 (매우 깔끔하고 자연스러운 흐름)',
+      playbook_candidate: '한국 음식 등 고유명사 STT 오인식은 \'Did you mean soup?\'처럼 한국 맥락으로 추론해 재확인한다.',
+      recommended_placement: '미미 — 성인 중급 회화반(오늘 테스트 최고점 15/20). 정확하고 간결한 원어민형 표현 우수, 문장 길이 확장 연습 추천.',
+      en: {
+        name: 'Mimi',
+        purpose: 'Cohort Test',
+        state_signal: 'Steady',
+        difficulty_shift: 'Food (choice) → Why question → past travel (Canada) → conditional (advanced probe), all successful (2 min 59 sec)',
+        worked_strategy: 'Nailed the STT misrecognition ("With cook" → confirmed soup) plus natural adult small talk on daily life and travel and listening-check prompts',
+        failed_strategy: 'None (very clean, natural flow)',
+        playbook_candidate: 'For STT misrecognitions of Korean proper nouns like food, infer from the Korean context and confirm, e.g. "Did you mean soup?"',
+        recommended_placement: 'Mimi — Adult Intermediate conversation class (today\'s top score, 15/20). Excellent accurate, concise native-like phrasing; practice extending sentence length is recommended.',
+        placement_short: 'Adult Intermediate conversation class recommended (top score of the day, 15/20)'
+      }
+    },
+    {
+      uid: 'seed_20261227_010',
+      interview_id: '20261227_010',
+      date: '2026-12-27',
+      name: '혜원',
+      age_group: '학생',
+      purpose: '레벨테스트',
+      estimated_level: '중급',
+      borderline_flag: '아니오',
+      scores_20pt: { comprehension: 4, fluency: 3, grammar_vocab: 3, interaction: 4, total: 14 },
+      state_signal: '안정',
+      difficulty_shift: '비교문→Why(because+5형식)→과거 경험→가정법(if you could)까지 깔끔히 상향 탐침 성공(1분 55초)',
+      worked_strategy: '열린 질문(\'What did you do?\') 단답 시 즉시 A vs B로 전환 후 Why·가정법까지 끌어올린 v2 적응형 전환',
+      failed_strategy: '없음 (되묻기 0회, 밤 11시 직전 간결한 1분 55초 마무리)',
+      playbook_candidate: '첫 열린 질문에 단답(\'No\'/\'I\'m fine\')이 나와도 초급으로 단정하지 말고 A vs B→Why로 한 번 더 끌어올려 진짜 상한선을 확인한다.',
+      recommended_placement: '혜원 — 중급 회화반(오늘 학생 테스트 1위 14/20). \'before 10 minutes\'→\'10 minutes ago\' 교정 및 2~3문장 확장 발화 연습 추천.',
+      en: {
+        name: 'Hyewon',
+        purpose: 'Level Test',
+        state_signal: 'Steady',
+        difficulty_shift: 'Comparatives → Why (because + five sentence patterns) → past experience → subjunctive (if you could); clean upward probing succeeded (1 min 55 sec)',
+        worked_strategy: 'When the open question ("What did you do?") got a short answer, switched straight to A vs B and then lifted her to Why and the subjunctive — the v2 adaptive switch',
+        failed_strategy: 'None (zero asks-back; concise 1 min 55 sec finish just before 11 p.m.)',
+        playbook_candidate: 'Even if the first open question gets a short answer ("No"/"I\'m fine"), do not assume Beginner; try A vs B → Why once more to find the real ceiling.',
+        recommended_placement: 'Hyewon — Intermediate conversation class (top student score today, 14/20). Corrected "before 10 minutes" → "10 minutes ago"; practice extending to 2–3 sentence answers is recommended.',
+        placement_short: 'Intermediate conversation class recommended (top student score, 14/20)'
       }
     }
   ];
@@ -1079,17 +1253,39 @@
   }
   function loadRecords() {
     var stored = null;
-    try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { stored = null; }
+    var storedVer = 0;
+    try {
+      stored = localStorage.getItem(STORAGE_KEY);
+      storedVer = parseInt(localStorage.getItem(SEED_VERSION_KEY), 10) || 0;
+    } catch (e) { stored = null; }
+    var arr = null;
     if (stored) {
       try {
-        var arr = JSON.parse(stored);
-        if (Array.isArray(arr)) {
-          state.records = arr.map(normalizeRecord);
-          return;
-        }
+        var parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) arr = parsed;
       } catch (e) { /* fall through to seed */ }
     }
-    state.records = SEED_RECORDS.map(function (x) { return JSON.parse(JSON.stringify(x)); }).map(normalizeRecord);
+    if (arr) {
+      state.records = arr.map(normalizeRecord);
+      if (storedVer < SEED_VERSION) {
+        var seen = {};
+        state.records.forEach(function (r) {
+          if (r.uid) seen['uid:' + r.uid] = true;
+          if (r.interview_id) seen['id:' + r.interview_id] = true;
+        });
+        var merged = 0;
+        SEED_RECORDS.forEach(function (seed) {
+          if (SEED_V2_UIDS.indexOf(seed.uid) < 0) return;
+          if (seen['uid:' + seed.uid] || seen['id:' + seed.interview_id]) return;
+          state.records.push(normalizeRecord(JSON.parse(JSON.stringify(seed))));
+          merged++;
+        });
+        if (merged > 0) saveRecords();
+      }
+    } else {
+      state.records = SEED_RECORDS.map(function (x) { return JSON.parse(JSON.stringify(x)); }).map(normalizeRecord);
+    }
+    try { localStorage.setItem(SEED_VERSION_KEY, String(SEED_VERSION)); } catch (e) {}
   }
   function loadLang() {
     var l = null;
